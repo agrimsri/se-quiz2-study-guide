@@ -8,39 +8,57 @@ CDN_BASE = "https://saram.blr1.cdn.digitaloceanspaces.com"
 with open('/home/agrim/CODES/STUDY/DL-q2/data/dl_exam_papers.json', 'r', encoding='utf-8') as f:
     data = json.load(f)
 
-def clean_html(html_str):
+def clean_plain(html_str):
     if not html_str:
         return ''
-    # Keep <img> tags? Better: extract base64/url images separately or keep inline <img> if base64
-    text = str(html_str)
-    text = re.sub(r'<br\s*/?>', '\n', text)
+    text = re.sub(r'<img[^>]*>', ' ', str(html_str))
     text = re.sub(r'<[^>]+>', ' ', text)
     text = unescape(text)
-    text = re.sub(r'\s+', ' ', text).strip()
-    return text
+    return re.sub(r'\s+', ' ', text).strip()
 
-def extract_inline_imgs(html_str):
+def sanitize_rich_html(html_str):
     if not html_str:
-        return []
-    return re.findall(r'<img[^>]+src=["\']([^"\']+)["\']', str(html_str))
+        return ''
+    s = str(html_str)
+    # Remove script/style blocks
+    s = re.sub(r'<(script|style)[^>]*>.*?</\1>', '', s, flags=re.I | re.S)
+    # Fix relative img src
+    def fix_img(m):
+        tag = m.group(0)
+        src_m = re.search(r'src=["\']([^"\']+)["\']', tag, flags=re.I)
+        if not src_m:
+            return ''
+        src = src_m.group(1)
+        if not src.startswith('http') and not src.startswith('data:'):
+            src = CDN_BASE + (src if src.startswith('/') else '/' + src)
+        return f'<img src="{src}" class="inline-eq-img" loading="lazy" alt="equation" />'
+    s = re.sub(r'<img[^>]*>', fix_img, s, flags=re.I)
+    # Strip tags other than basic formatting + img
+    s = re.sub(r'<(?!/?(b|strong|i|em|code|pre|br|p|ul|ol|li|sub|sup|img)\b)[^>]+>', ' ', s, flags=re.I)
+    s = re.sub(r'\s+', ' ', s).strip()
+    return s
 
-def extract_q_text(q):
-    parts = []
-    inline_imgs = []
+def extract_q_content(q):
+    rich_parts = []
+    plain_parts = []
     for t in (q.get('question_texts') or []):
         raw = t.get('text', '') if isinstance(t, dict) else str(t)
-        inline_imgs.extend(extract_inline_imgs(raw))
-        c = clean_html(raw)
-        if c:
-            parts.append(c)
-    if not parts:
+        r = sanitize_rich_html(raw)
+        p = clean_plain(raw)
+        if r:
+            rich_parts.append(r)
+        if p:
+            plain_parts.append(p)
+    if not rich_parts:
         for k in ['question_text_1', 'question_text_2', 'question_text_3', 'question_text_4', 'question_text_5']:
             if q.get(k):
-                inline_imgs.extend(extract_inline_imgs(q[k]))
-                c = clean_html(q[k])
-                if c:
-                    parts.append(c)
-    return ' '.join(parts).strip(), inline_imgs
+                r = sanitize_rich_html(q[k])
+                p = clean_plain(q[k])
+                if r:
+                    rich_parts.append(r)
+                if p:
+                    plain_parts.append(p)
+    return '<br/>'.join(rich_parts).strip(), ' '.join(plain_parts).strip()
 
 def extract_q_images(q):
     urls = []
@@ -93,8 +111,8 @@ MODULE_RULES = [
     ])
 ]
 
-def classify_module(text, opts_text, parent_text):
-    combined = f"{text} {opts_text} {parent_text}".lower()
+def classify_module(plain_text, opts_plain, parent_plain):
+    combined = f"{plain_text} {opts_plain} {parent_plain}".lower()
     scores = {}
     for mod, pats in MODULE_RULES:
         s = sum(1 for p in pats if re.search(p, combined))
@@ -109,49 +127,55 @@ unique_bank = {}
 for b in data.get('bundles', []):
     for p in b.get('papers', []):
         pname = p.get('question_paper_name', '')
-        year = p.get('year')
-        # Map parent_question_id -> parent text & images
         parents = {}
         for q in p.get('questions', []):
             if q.get('question_type') == 'COMPREHENSION':
-                ptxt, pinline = extract_q_text(q)
-                pimgs = extract_q_images(q) + pinline
-                parents[q.get('id')] = {'text': ptxt, 'images': list(dict.fromkeys(pimgs))}
+                prich, pplain = extract_q_content(q)
+                pimgs = extract_q_images(q)
+                parents[q.get('id')] = {'html': prich, 'plain': pplain, 'images': pimgs}
 
         for q in p.get('questions', []):
             qt = q.get('question_type', 'MCQ')
             if qt == 'COMPREHENSION':
                 continue
-            qtext, inline_imgs = extract_q_text(q)
-            if 'ARE YOU SURE YOU HAVE TO WRITE EXAM' in qtext.upper():
+            qhtml, qplain = extract_q_content(q)
+            if 'ARE YOU SURE YOU HAVE TO WRITE EXAM' in qplain.upper():
                 continue
 
-            qimgs = list(dict.fromkeys(extract_q_images(q) + inline_imgs))
+            qimgs = extract_q_images(q)
             pid = q.get('parent_question_id')
             parent_obj = parents.get(pid) if pid else None
-            parent_text = parent_obj['text'] if parent_obj else ''
+            parent_html = parent_obj['html'] if parent_obj else ''
+            parent_plain = parent_obj['plain'] if parent_obj else ''
             parent_imgs = parent_obj['images'] if parent_obj else []
 
             opts_raw = q.get('options') or []
             opts_clean = []
-            for o in opts_raw:
-                otxt = clean_html(o.get('option_text', ''))
+            opts_plain_list = []
+            for oi, o in enumerate(opts_raw):
+                ohtml = sanitize_rich_html(o.get('option_text', ''))
+                oplain = clean_plain(o.get('option_text', ''))
                 oimg = o.get('option_image_url') or o.get('option_image')
-                if oimg and not str(oimg).startswith('http'):
+                if oimg and not str(oimg).startswith('http') and not str(oimg).startswith('data:'):
                     oimg = CDN_BASE + (oimg if str(oimg).startswith('/') else '/' + str(oimg))
+                if not ohtml and not oimg:
+                    lbl = o.get('option_number') or chr(65 + oi)
+                    ohtml = f'Option {lbl}'
+                    oplain = ohtml
                 opts_clean.append({
-                    'text': otxt,
+                    'html': ohtml,
                     'image': oimg if oimg else None,
                     'is_correct': bool(o.get('is_correct') == 1)
                 })
+                if oplain:
+                    opts_plain_list.append(oplain)
 
-            opts_text = ' | '.join(o['text'] for o in opts_clean if o['text'])
-            mod = classify_module(qtext, opts_text, parent_text)
+            mod = classify_module(qplain, ' | '.join(opts_plain_list), parent_plain)
 
             sig = (
-                re.sub(r'\s+', ' ', qtext.lower()).strip(),
+                re.sub(r'\s+', ' ', qplain.lower()).strip(),
                 tuple(qimgs),
-                tuple(o['text'] for o in opts_clean),
+                tuple(o['html'] for o in opts_clean),
                 qt
             )
 
@@ -160,9 +184,9 @@ for b in data.get('bundles', []):
                     'module': mod,
                     'qtype': qt,
                     'mark': float(q.get('total_mark') or 0),
-                    'text': qtext,
+                    'html': qhtml,
                     'images': qimgs,
-                    'parent_text': parent_text,
+                    'parent_html': parent_html,
                     'parent_images': parent_imgs,
                     'options': opts_clean,
                     'val_start': q.get('value_start'),

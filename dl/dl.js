@@ -408,22 +408,7 @@ function mountModuleBank(container, questions) {
   nextBtnPage.addEventListener('click', () => { page++; renderPage(); });
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
+document.addEventListener('DOMContentLoaded', () => {
   renderMathIn(document.body);
   loadQuestion();
-
-  try {
-    const res = await fetch('questions_by_module.json');
-    if (res.ok) {
-      const bank = await res.json();
-      document.querySelectorAll('.module-practice').forEach(el => {
-        const mod = el.dataset.module;
-        if (bank[mod] && bank[mod].length) {
-          mountModuleBank(el, bank[mod]);
-        }
-      });
-    }
-  } catch (err) {
-    console.error('Failed to load module question bank:', err);
-  }
 });

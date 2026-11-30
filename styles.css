@@ -1034,3 +1034,52 @@ footer {
   align-items: center;
   margin-top: 14px;
 }
+
+/* Inline equation images (base64 PNGs from exam) */
+.inline-eq-img {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  height: auto;
+  background: #ffffff;
+  padding: 3px 6px;
+  border-radius: 6px;
+  margin: 2px 4px;
+}
+
+.module-cta-row {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--rose-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.practice-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 22px;
+}
+
+.practice-tab {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.practice-tab:hover,
+.practice-tab.active {
+  background: var(--rose-soft);
+  border-color: var(--rose-border);
+  color: var(--rose);
+}
