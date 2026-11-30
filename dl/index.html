@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Learning Quiz 2 • Deep Study Guide &amp; Exam Playbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <a href="../index.html" class="brand">
+      <div class="brand-badge">DL</div>
+      <div>
+        <span class="brand-title">Deep Learning Q2</span>
+        <span class="brand-sub">50-Paper Deep Analysis &amp; Study Playbook</span>
+      </div>
+    </a>
+    <div class="topbar-actions">
+      <a href="../index.html" class="nav-pill">← All Subjects</a>
+      <a href="#analytics" class="nav-pill">Exam Analytics</a>
+      <a href="#semantic-flow" class="nav-pill">Concept Flow</a>
+      <a href="#practice-drill" class="nav-pill">Practice Drill</a>
+      <a href="#exam-strategy" class="nav-pill">Ace Strategy</a>
+      <button class="menu-toggle" id="menuToggle">Menu</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-label">Overview</div>
+      <a href="#analytics" class="toc-link"><span class="toc-num">00</span> Exam Analytics &amp; Format</a>
+      <a href="#semantic-flow" class="toc-link"><span class="toc-num">00</span> Semantic Flow Map</a>
+
+      <div class="sidebar-label">Core Modules</div>
+      <a href="#mod-1" class="toc-link"><span class="toc-num">01</span> Bias–Variance &amp; Bagging</a>
+      <a href="#mod-2" class="toc-link"><span class="toc-num">02</span> Optimizers &amp; Learning Rates</a>
+      <a href="#mod-3" class="toc-link"><span class="toc-num">03</span> Regularization &amp; Dropout</a>
+      <a href="#mod-4" class="toc-link"><span class="toc-num">04</span> Activations &amp; Backprop</a>
+      <a href="#mod-5" class="toc-link"><span class="toc-num">05</span> Multiclass Loss &amp; Softmax</a>
+      <a href="#mod-6" class="toc-link"><span class="toc-num">06</span> Convolutional Networks (CNNs)</a>
+
+      <div class="sidebar-label">Mastery</div>
+      <a href="#practice-drill" class="toc-link"><span class="toc-num">Q</span> High-Yield Practice Drill</a>
+      <a href="#exam-strategy" class="toc-link"><span class="toc-num">★</span> Exam Strategy &amp; Formula Card</a>
+    </aside>
+
+    <main class="content" id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-tag">✦ IITM BS Degree Level • Deep Learning (50-Paper PYQ Analysis, 2022–2026)</div>
+        <h1>Master Deep Learning Quiz 2 with Mathematical Clarity</h1>
+        <p>
+          Synthesized from <strong>50 past exam papers</strong> and <strong>1,126 questions</strong> across 11 exam bundles (Nov 2022 – Aug 2026). Unlike Software Engineering, Deep Learning Quiz 2 is heavily <strong>numerical and derivation-driven</strong>—with 396 Short Answer (SA) numericals and 167 Comprehension sub-blocks.
+        </p>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-value">50</div>
+            <div class="stat-label">Exam Papers Analyzed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value lavender">1,126</div>
+            <div class="stat-label">Total Questions Parsed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value peach">396</div>
+            <div class="stat-label">Short-Answer Numericals (SA)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value mint">455 / 108</div>
+            <div class="stat-label">MCQ / MSQ (+167 Comp.)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="section-card" id="analytics">
+        <div class="section-header">
+          <h2 class="section-title">Exam Structure &amp; Question-Type Reality</h2>
+          <span class="weight-pill">Calculation-Heavy</span>
+        </div>
+        <p>
+          Across the 50 papers, <strong>35.2% of all questions are Short Answer (SA)</strong> numericals (requiring exact hand calculation of RMSProp steps, Softmax cross-entropy, CNN output shapes, parameter counts, and filter gradients) and <strong>14.8% are Comprehension blocks</strong> where one setup drives 3–4 linked numericals.
+        </p>
+
+        <div class="bar-list">
+          <div class="bar-item">
+            <span class="bar-label">Convolutional Networks (CNNs)</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+            <span class="bar-val">Top Visual &amp; SA</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">Optimizers &amp; LR Schedules</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 82%"></div></div>
+            <span class="bar-val">Every Bundle</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">Activations, Backprop &amp; Loss</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 75%"></div></div>
+            <span class="bar-val">Chain Rule + CE</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">Bias–Variance &amp; Bagging</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 65%"></div></div>
+            <span class="bar-val">Proofs + Bounds</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">Regularization &amp; Dropout</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 58%"></div></div>
+            <span class="bar-val">Binomial + L2</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEMANTIC FLOW -->
+      <section class="section-card" id="semantic-flow">
+        <div class="section-header">
+          <h2 class="section-title">The Semantic Flow of Deep Learning Q2</h2>
+          <span class="module-pill">From Theory to Pixels</span>
+        </div>
+        <div class="flow-grid">
+          <div class="flow-step">
+            <div class="flow-step-num">01 • GENERALIZATION</div>
+            <h4>Why do models err?</h4>
+            <p>Decompose error into <strong>Bias$^2$ + Variance + Noise</strong>, and reduce Variance via <strong>Bagging</strong>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">02 • OPTIMIZATION</div>
+            <h4>How do we descend?</h4>
+            <p>Step with <strong>SGD, Momentum, NAG, Line Search</strong>, and adaptive rates (<strong>AdaGrad, RMSProp, Adam</strong>).</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">03 • REGULARIZATION</div>
+            <h4>How do we prevent overfit?</h4>
+            <p>Constrain weights with <strong>L2 Decay</strong> and thin networks randomly with <strong>Dropout</strong>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">04 • GRADIENT FLOW</div>
+            <h4>Do signals survive?</h4>
+            <p>Use <strong>ReLU / Leaky ReLU</strong> to avoid Sigmoid saturation and compute <strong>Chain Rule</strong> updates.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">05 • MULTICLASS</div>
+            <h4>How do we score classes?</h4>
+            <p>Convert logits via <strong>Softmax</strong> and penalize via <strong>Cross-Entropy</strong>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">06 • CONVOLUTION</div>
+            <h4>How do we process images?</h4>
+            <p>Compute <strong>Output Shapes, Params, $1\times 1$ Bottlenecks</strong>, and <strong>Filter Backprop</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 1 -->
+      <section class="section-card" id="mod-1">
+        <div class="section-header">
+          <h2 class="section-title">Module 1: Bias–Variance Tradeoff &amp; Bagging</h2>
+          <span class="weight-pill">Core Foundations</span>
+        </div>
+        <p>For regression $y = f(x) + \varepsilon$ with $\varepsilon \sim \mathcal{N}(0, \sigma^2)$, expected MSE decomposes cleanly:</p>
+        <div class="formula-box">
+          <div class="formula-title">Bias–Variance Decomposition</div>
+          $$\mathbb{E}\big[(y - \hat{f}(x))^2\big] = \operatorname{Bias}[\hat{f}(x)]^2 + \operatorname{Var}[\hat{f}(x)] + \sigma^2$$
+        </div>
+        <ul>
+          <li><strong>Bias:</strong> Systematic error from overly simple model assumptions (underfitting).</li>
+          <li><strong>Variance:</strong> Sensitivity of $\hat{f}(x)$ to fluctuations across different training sets (overfitting).</li>
+          <li><strong>Irreducible Noise ($\sigma^2$):</strong> Observation noise—cannot be eliminated by any model or extra data.</li>
+          <li><strong>Effect of More Data:</strong> With fixed model &amp; hyperparameters, adding training examples <strong>reduces variance</strong> while leaving bias roughly unchanged.</li>
+        </ul>
+
+        <h3>1.1 Bagging &amp; Ensemble Error Variance</h3>
+        <div class="formula-box">
+          <div class="formula-title">Ensemble of $k$ Models (Variance $V$, Pairwise Covariance $C$)</div>
+          $$\operatorname{Var}(\bar{e}) = \frac{V}{k} + \frac{k-1}{k}C$$
+        </div>
+        <ul>
+          <li><strong>Validity Bound:</strong> For $k$ equally correlated errors, $-\frac{V}{k-1} \le C \le V$. For $k=2$, minimum valid covariance is $C = -V$.</li>
+          <li><strong>Large-$k$ Limit:</strong> If $C = C_0 > 0$ is fixed, then as $k \to \infty$, $\operatorname{Var}(\bar{e}) \to C_0$ (correlation caps the benefit of averaging!).</li>
+          <li><strong>Lower covariance</strong> between base models gives a greater variance reduction.</li>
+        </ul>
+      </section>
+
+      <!-- MODULE 2 -->
+      <section class="section-card" id="mod-2">
+        <div class="section-header">
+          <h2 class="section-title">Module 2: Optimizers &amp; Learning Rate Schedules</h2>
+          <span class="weight-pill">Every Exam Bundle!</span>
+        </div>
+
+        <h3>2.1 Cyclical Triangular Learning Rate</h3>
+        <p>Oscillates between $\eta_{\min}$ and $\eta_{\max}$ with half-cycle length $\mu$ (full cycle $= 2\mu$):</p>
+        <ul>
+          <li><strong>Minima occur at:</strong> $t = 0, 2\mu, 4\mu, \ldots$ (for $\mu = 500 \implies t = 0, 1000, 2000, \ldots$)</li>
+          <li><strong>Maxima occur at:</strong> $t = \mu, 3\mu, 5\mu, \ldots$ (for $\mu = 500 \implies t = 500, 1500, 2500, \ldots$)</li>
+        </ul>
+
+        <h3>2.2 Backtracking Line Search</h3>
+        <p>Start with a candidate step size $\eta$ and shrink it (e.g., $\eta \leftarrow \beta\eta$) until the <strong>sufficient decrease (Armijo) condition</strong> holds, e.g., $J(w_{t+1}) \le J(w_t) - c\,\eta$. Always pick the <strong>largest</strong> candidate $\eta$ that satisfies the inequality.</p>
+
+        <h3>2.3 Adaptive Optimizers Comparison</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Optimizer</th>
+                <th>Update / Second-Moment Rule</th>
+                <th>Exam Key Property</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Momentum</strong></td>
+                <td>$m_t = \beta m_{t-1} + g_t$</td>
+                <td>Smooths oscillations using past gradients.</td>
+              </tr>
+              <tr>
+                <td><strong>NAG (Nesterov)</strong></td>
+                <td>Evaluates gradient at look-ahead $\theta_t - \beta m_{t-1}$</td>
+                <td>Corrects course before overshooting.</td>
+              </tr>
+              <tr>
+                <td><strong>AdaGrad</strong></td>
+                <td>$v_t = v_{t-1} + g_t^2$</td>
+                <td>Effective LR is <strong>non-increasing</strong>; decays slower for sparse features.</td>
+              </tr>
+              <tr>
+                <td><strong>RMSProp</strong></td>
+                <td>$v_t = \beta v_{t-1} + (1-\beta)g_t^2$</td>
+                <td>Effective LR can <strong>increase or decrease</strong> as old $g^2$ decay.</td>
+              </tr>
+              <tr>
+                <td><strong>AdaDelta</strong></td>
+                <td>Tracks running avg of $g_t^2$ and $\Delta\theta_t^2$</td>
+                <td>Eliminates manual global learning rate $\eta_0$.</td>
+              </tr>
+              <tr>
+                <td><strong>Adam</strong></td>
+                <td>Bias-corrected $1^{\text{st}}$ moment $\hat{m}_t$ &amp; $2^{\text{nd}}$ moment $\hat{v}_t$</td>
+                <td>$\hat{m}_t = \frac{m_t}{1-\beta_1^t},\; \hat{v}_t = \frac{v_t}{1-\beta_2^t}$</td>
+              </tr>
+              <tr>
+                <td><strong>AdaMax</strong></td>
+                <td>Replaces $L_2$ second moment with $L_\infty$ norm</td>
+                <td>Exponentially decayed maximum: $u_t = \max(\beta_2 u_{t-1}, |g_t|)$.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-example">
+          <div class="callout-head">✎ Worked Step-by-Step: RMSProp vs AdaGrad (16 Aug 26)</div>
+          Given $\eta_0 = 0.01, \epsilon = 0$, gradients $g = [10, 0, 0]$:
+          <ul>
+            <li><strong>AdaGrad:</strong> $v_1 = 100 \implies v_2 = 100 \implies v_3 = 100$. Effective LR $= \frac{0.01}{\sqrt{100}} = 0.001$ at all 3 steps!</li>
+            <li><strong>RMSProp ($\beta = 0.9$):</strong> $v_1 = 0.1(100) = 10 \implies v_2 = 0.9(10) = 9 \implies v_3 = 0.9(9) = 8.1$. Effective LR at step 3 $= \frac{0.01}{\sqrt{8.1}} \approx 0.0035$ (it <em>increased</em>!).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- MODULE 3 -->
+      <section class="section-card" id="mod-3">
+        <div class="section-header">
+          <h2 class="section-title">Module 3: Regularization &amp; Dropout</h2>
+          <span class="weight-pill">Binomial + Weight Decay</span>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">Dropout Distribution &amp; L2 Weight Decay</div>
+          $$R \sim \operatorname{Binomial}(n, p), \qquad \mathbb{E}[R] = np, \qquad \text{Total Masks} = 2^n$$
+          $$J_{\text{reg}}(\theta) = J(\theta) + \frac{\lambda}{2}\|\theta\|_2^2$$
+        </div>
+        <ul>
+          <li><strong>Dropout:</strong> Probability $p$ <em>can differ between hidden layers</em>. Masks are resampled every iteration (a dropped neuron can be active next step). Does <strong>not</strong> guarantee sparse final weights.</li>
+          <li><strong>Inverted Dropout:</strong> Scales retained activations by $\frac{1}{p}$ during training so <strong>no scaling is needed at inference</strong>.</li>
+          <li><strong>L2 Regularization:</strong> Shrinks weights proportionally toward zero ($w \leftarrow (1 - \eta\lambda)w - \eta g$), whereas <strong>L1</strong> promotes exact sparsity.</li>
+        </ul>
+      </section>
+
+      <!-- MODULE 4 -->
+      <section class="section-card" id="mod-4">
+        <div class="section-header">
+          <h2 class="section-title">Module 4: Activations &amp; Backpropagation</h2>
+          <span class="weight-pill">Gradient Flow</span>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">Key Activations &amp; Derivatives</div>
+          $$\sigma(a) = \frac{1}{1+e^{-a}}, \qquad \sigma'(a) = \sigma(a)(1 - \sigma(a)) \le 0.25 \text{ (max at } a=0\text{)}$$
+          $$\operatorname{ReLU}(a) = \max(0, a), \qquad \operatorname{LeakyReLU}(a) = \max(\alpha a, a) \implies f'(a) = \begin{cases} 1, &amp; a &gt; 0 \\ \alpha, &amp; a &lt; 0 \end{cases}$$
+        </div>
+        <ul>
+          <li><strong>Vanishing Gradients:</strong> Sigmoid &amp; $\tanh$ saturate for large $|a|$ ($\sigma'(a) \to 0$).</li>
+          <li><strong>Dead ReLU:</strong> If $a &lt; 0$ for all inputs, $\operatorname{ReLU}'(a) = 0$ so weights never update. <strong>Leaky ReLU</strong> ($\alpha &gt; 0$) fixes this by keeping a non-zero slope $\alpha$ for $a &lt; 0$.</li>
+          <li><strong>Chain Rule Update Check:</strong> For $a_1 = w_1 x + b_1, h_1 = \operatorname{ReLU}(a_1), \hat{y} = w_2 h_1 + b_2, L = \frac{1}{2}(\hat{y} - y)^2$:
+            $$\frac{\partial L}{\partial w_1} = (\hat{y} - y)\, w_2\, \mathbf{1}_{\{a_1 &gt; 0\}}\, x$$
+            Weight $w_1$ stays unchanged if $a_1 \le 0$, $w_2 = 0$, $x = 0$, or $\hat{y} = y$.
+          </li>
+        </ul>
+      </section>
+
+      <!-- MODULE 5 -->
+      <section class="section-card" id="mod-5">
+        <div class="section-header">
+          <h2 class="section-title">Module 5: Multiclass Softmax &amp; Cross-Entropy</h2>
+          <span class="weight-pill">Forward &amp; Loss</span>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">Softmax Probabilities &amp; One-Hot Cross-Entropy</div>
+          $$\hat{y}_i = \frac{e^{z_i}}{\sum_j e^{z_j}}, \qquad \ell(\hat{\mathbf{y}}, \mathbf{y}) = -\sum_i y_i \log \hat{y}_i = -\log \hat{y}_{\text{true}}$$
+        </div>
+        <div class="callout callout-example">
+          <div class="callout-head">✎ Paper Example (07 Apr 26)</div>
+          If logits $\mathbf{z} = [1, 2, -1]^T$ and the true class is class 2 (logit $2$), then:
+          $$\ell = -\log\!\left(\frac{e^2}{e^1 + e^2 + e^{-1}}\right) \approx 0.35$$
+        </div>
+      </section>
+
+      <!-- MODULE 6 -->
+      <section class="section-card" id="mod-6">
+        <div class="section-header">
+          <h2 class="section-title">Module 6: Convolutional Neural Networks (CNNs)</h2>
+          <span class="weight-pill">#1 Numerical Topic!</span>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">CNN Spatial Size &amp; Parameter Count</div>
+          $$N_{\text{out}} = \left\lfloor \frac{N - F + 2P}{S} \right\rfloor + 1, \qquad \text{Output Depth} = K$$
+          $$\text{Parameters (with bias)} = (F_h \cdot F_w \cdot D_{\text{in}} + 1) \times K$$
+        </div>
+        <ul>
+          <li><strong>Same Padding ($S=1$):</strong> Set $P = \frac{F - 1}{2}$ (e.g., $F=7 \implies P=3$) to preserve spatial dimensions $N_{\text{out}} = N$.</li>
+          <li><strong>$1 \times 1$ Convolutions (Bottlenecks):</strong> Reduce channel depth $D_{\text{in}}$ before expensive $3\times 3$ or $5\times 5$ convolutions (used in Inception/GoogLeNet and ResNet bottlenecks).</li>
+          <li><strong>Backprop Through a Filter:</strong> Each weight $w_{r,c}$'s gradient $\frac{\partial L}{\partial w_{r,c}}$ sums $(\text{aligned input}) \times (\text{upstream gradient}) \times (\text{activation derivative})$ over all spatial positions! If an input cell aligned with $w_1$ is always $0$, then $\frac{\partial L}{\partial w_1} = 0$.</li>
+        </ul>
+      </section>
+
+      <!-- PRACTICE DRILL -->
+      <section class="section-card" id="practice-drill">
+        <div class="section-header">
+          <h2 class="section-title">High-Yield Interactive Practice Drill</h2>
+          <span class="module-pill">Real PYQ Numericals</span>
+        </div>
+        <p>Test yourself on 8 classic numerical &amp; conceptual questions from the 50 Deep Learning papers.</p>
+
+        <div class="quiz-box">
+          <div class="quiz-meta">
+            <span id="quizMeta">Loading...</span>
+            <span id="quizScore">Score: 0 / 8</span>
+          </div>
+          <div class="quiz-question" id="quizQuestion"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div class="quiz-controls">
+            <button class="btn btn-ghost" id="resetQuizBtn">Restart Drill</button>
+            <button class="btn btn-primary" id="nextQuizBtn">Next Question →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STRATEGY -->
+      <section class="section-card" id="exam-strategy">
+        <div class="section-header">
+          <h2 class="section-title">Exam Strategy &amp; Last-Minute Formula Card</h2>
+          <span class="weight-pill">How to Ace DL Q2</span>
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-head">1. Conquer the 396 Short-Answer (SA) Numericals</div>
+          Always check **whether bias is included** in CNN parameter questions (`+1` per filter!), **natural log ($\ln$) vs base-2 log** in cross-entropy ($\ln$ is standard!), and **initial state** ($v_0 = 0$) in RMSProp/AdaGrad step-by-step traces.
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-head">2. Common Traps to Avoid</div>
+          <ul>
+            <li><strong>Dropout:</strong> Does <em>not</em> guarantee sparse weights; masks <em>do</em> resample every step; probabilities <em>can</em> differ across layers.</li>
+            <li><strong>AdaGrad vs RMSProp:</strong> AdaGrad's effective LR can only decrease/stay flat; RMSProp's can <strong>increase</strong> when gradients drop to 0.</li>
+            <li><strong>Bagging:</strong> Averaging $k \to \infty$ models does <em>not</em> drive variance to $0$ if pairwise error covariance $C_0 &gt; 0$!</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    Crafted from 50 Deep Learning Quiz 2 papers (1,126 questions) • Rendered with KaTeX
+  </footer>
+
+  <script src="dl.js"></script>
+</body>
+</html>

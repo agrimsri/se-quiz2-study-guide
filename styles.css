@@ -741,3 +741,104 @@ footer {
     padding: 22px 18px;
   }
 }
+
+/* Subject Hub Cards (Root Index) */
+.hub-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  padding: 30px;
+  text-decoration: none;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-glow);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hub-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--rose-border);
+  box-shadow: 0 18px 48px rgba(8, 4, 14, 0.7), 0 0 32px rgba(247, 168, 200, 0.14);
+}
+
+.hub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.hub-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #160f1e;
+}
+
+.hub-icon.se {
+  background: linear-gradient(135deg, var(--rose), var(--peach));
+}
+
+.hub-icon.dl {
+  background: linear-gradient(135deg, var(--lavender), var(--rose));
+}
+
+.hub-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  margin: 0 0 10px;
+  color: var(--text-primary);
+}
+
+.hub-card p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.hub-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.hub-chip {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--peach);
+}
+
+.hub-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--rose);
+  font-size: 0.96rem;
+}
