@@ -46,6 +46,7 @@
       <a href="#mod-4" class="toc-link"><span class="toc-num">04</span> Activations &amp; Backprop</a>
       <a href="#mod-5" class="toc-link"><span class="toc-num">05</span> Multiclass Loss &amp; Softmax</a>
       <a href="#mod-6" class="toc-link"><span class="toc-num">06</span> Convolutional Networks (CNNs)</a>
+      <a href="#mod-7" class="toc-link"><span class="toc-num">07</span> Visual &amp; Mixed PYQ Bank</a>
 
       <div class="sidebar-label">Mastery</div>
       <a href="#practice-drill" class="toc-link"><span class="toc-num">Q</span> High-Yield Practice Drill</a>
@@ -187,6 +188,7 @@
           <li><strong>Large-$k$ Limit:</strong> If $C = C_0 > 0$ is fixed, then as $k \to \infty$, $\operatorname{Var}(\bar{e}) \to C_0$ (correlation caps the benefit of averaging!).</li>
           <li><strong>Lower covariance</strong> between base models gives a greater variance reduction.</li>
         </ul>
+        <div class="module-practice" data-module="mod-1"></div>
       </section>
 
       <!-- MODULE 2 -->
@@ -264,6 +266,7 @@
             <li><strong>RMSProp ($\beta = 0.9$):</strong> $v_1 = 0.1(100) = 10 \implies v_2 = 0.9(10) = 9 \implies v_3 = 0.9(9) = 8.1$. Effective LR at step 3 $= \frac{0.01}{\sqrt{8.1}} \approx 0.0035$ (it <em>increased</em>!).</li>
           </ul>
         </div>
+        <div class="module-practice" data-module="mod-2"></div>
       </section>
 
       <!-- MODULE 3 -->
@@ -282,6 +285,7 @@
           <li><strong>Inverted Dropout:</strong> Scales retained activations by $\frac{1}{p}$ during training so <strong>no scaling is needed at inference</strong>.</li>
           <li><strong>L2 Regularization:</strong> Shrinks weights proportionally toward zero ($w \leftarrow (1 - \eta\lambda)w - \eta g$), whereas <strong>L1</strong> promotes exact sparsity.</li>
         </ul>
+        <div class="module-practice" data-module="mod-3"></div>
       </section>
 
       <!-- MODULE 4 -->
@@ -303,6 +307,7 @@
             Weight $w_1$ stays unchanged if $a_1 \le 0$, $w_2 = 0$, $x = 0$, or $\hat{y} = y$.
           </li>
         </ul>
+        <div class="module-practice" data-module="mod-4"></div>
       </section>
 
       <!-- MODULE 5 -->
@@ -320,6 +325,7 @@
           If logits $\mathbf{z} = [1, 2, -1]^T$ and the true class is class 2 (logit $2$), then:
           $$\ell = -\log\!\left(\frac{e^2}{e^1 + e^2 + e^{-1}}\right) \approx 0.35$$
         </div>
+        <div class="module-practice" data-module="mod-5"></div>
       </section>
 
       <!-- MODULE 6 -->
@@ -338,6 +344,19 @@
           <li><strong>$1 \times 1$ Convolutions (Bottlenecks):</strong> Reduce channel depth $D_{\text{in}}$ before expensive $3\times 3$ or $5\times 5$ convolutions (used in Inception/GoogLeNet and ResNet bottlenecks).</li>
           <li><strong>Backprop Through a Filter:</strong> Each weight $w_{r,c}$'s gradient $\frac{\partial L}{\partial w_{r,c}}$ sums $(\text{aligned input}) \times (\text{upstream gradient}) \times (\text{activation derivative})$ over all spatial positions! If an input cell aligned with $w_1$ is always $0$, then $\frac{\partial L}{\partial w_1} = 0$.</li>
         </ul>
+        <div class="module-practice" data-module="mod-6"></div>
+      </section>
+
+      <!-- MODULE 7 (IMAGE-BASED & MIXED PYQS) -->
+      <section class="section-card" id="mod-7">
+        <div class="section-header">
+          <h2 class="section-title">Module 7: Visual &amp; Mixed PYQ Bank (Image-Based)</h2>
+          <span class="weight-pill">359 Image-Only PYQs</span>
+        </div>
+        <p>
+          Many 2022–2025 papers store the entire problem statement, equations, or architecture diagrams inside PNG images. All 359 remaining unique visual questions from the 50 papers are collected here so nothing is left out of your practice!
+        </p>
+        <div class="module-practice" data-module="mod-7"></div>
       </section>
 
       <!-- PRACTICE DRILL -->
