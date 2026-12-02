@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Large Language Models Quiz 2 • Deep Study Guide &amp; Exam Playbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <a href="../index.html" class="brand">
+      <div class="brand-badge">LLM</div>
+      <div>
+        <span class="brand-title">Large Language Models Q2</span>
+        <span class="brand-sub">39-Paper Deep Analysis &amp; Study Playbook</span>
+      </div>
+    </a>
+    <div class="topbar-actions">
+      <a href="../index.html" class="nav-pill">← All Subjects</a>
+      <a href="#analytics" class="nav-pill">Exam Analytics</a>
+      <a href="#semantic-flow" class="nav-pill">Concept Flow</a>
+      <a href="practice.html" class="nav-pill">Full Practice Bank (244)</a>
+      <a href="#exam-strategy" class="nav-pill">Ace Strategy</a>
+      <button class="menu-toggle" id="menuToggle">Menu</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-label">Overview</div>
+      <a href="#analytics" class="toc-link"><span class="toc-num">00</span> Exam Analytics &amp; Weightage</a>
+      <a href="#semantic-flow" class="toc-link"><span class="toc-num">00</span> Semantic Flow Map</a>
+
+      <div class="sidebar-label">Core Modules</div>
+      <a href="#mod-1" class="toc-link"><span class="toc-num">01</span> Tokenization &amp; Embeddings</a>
+      <a href="#mod-2" class="toc-link"><span class="toc-num">02</span> Transformers, Attention &amp; LayerNorm</a>
+      <a href="#mod-3" class="toc-link"><span class="toc-num">03</span> Pre-Training (BERT, GPT, T5, BART)</a>
+      <a href="#mod-4" class="toc-link"><span class="toc-num">04</span> Fine-Tuning, Adapters &amp; Transfer</a>
+      <a href="#mod-5" class="toc-link"><span class="toc-num">05</span> Decoding, Sampling &amp; Data</a>
+      <a href="#mod-6" class="toc-link"><span class="toc-num">06</span> Visual &amp; Mixed PYQ Bank</a>
+
+      <div class="sidebar-label">Mastery</div>
+      <a href="#practice-drill" class="toc-link"><span class="toc-num">Q</span> High-Yield Quick Drill</a>
+      <a href="#exam-strategy" class="toc-link"><span class="toc-num">★</span> Exam Tips, Tricks &amp; Formulas</a>
+    </aside>
+
+    <main class="content" id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-tag">✦ IITM BS Degree Level • Large Language Models (39-Paper PYQ Analysis, 2024–2026)</div>
+        <h1>Master Large Language Models Quiz 2 with Flow &amp; Precision</h1>
+        <p>
+          Built from a complete analysis of <strong>39 past exam papers</strong> and <strong>763 questions</strong> across 6 exam bundles (Mar 2024 – Aug 2026). Follow the exact pipeline of an LLM from <em>raw text tokens</em> $\rightarrow$ <em>attention &amp; normalization</em> $\rightarrow$ <em>pre-training objectives</em> $\rightarrow$ <em>adaptation</em> $\rightarrow$ <em>decoding</em>.
+        </p>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-value">39</div>
+            <div class="stat-label">Exam Papers Analyzed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value lavender">763</div>
+            <div class="stat-label">Total Questions Parsed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value peach">244</div>
+            <div class="stat-label">Unique Practice PYQs</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value mint">319 / 170 / 222</div>
+            <div class="stat-label">MCQ / MSQ / SA (+52 Comp.)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="section-card" id="analytics">
+        <div class="section-header">
+          <h2 class="section-title">Deep Exam Analytics &amp; Question Patterns</h2>
+          <span class="weight-pill">High-Yield Breakdown</span>
+        </div>
+        <p>
+          Across all 39 papers, <strong>MCQs (41.8%)</strong>, <strong>SA Numericals (29.1%)</strong>, and <strong>MSQs (22.3%)</strong> are balanced almost evenly—meaning you need both <em>hand-calculation speed</em> (BPE merges, LayerNorm, Attention shapes, Softmax temperature) and <em>conceptual precision</em> (why mask before softmax, BERT vs. T5 vs. BART, adapter fine-tuning).
+        </p>
+
+        <div class="bar-list">
+          <div class="bar-item">
+            <span class="bar-label">1. Tokenization (BPE, WordPiece, Unigram)</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+            <span class="bar-val">34 Unique PYQs</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">2. Transformer, Attention &amp; LayerNorm</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 78%"></div></div>
+            <span class="bar-val">25 Unique PYQs</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">3. Pre-Training (BERT, T5, BART, GPT)</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 48%"></div></div>
+            <span class="bar-val">14 Unique PYQs</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">4. Fine-Tuning, Adapters &amp; Transfer</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 28%"></div></div>
+            <span class="bar-val">5+ Unique PYQs</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">5. Decoding, Sampling &amp; Task Temp</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 24%"></div></div>
+            <span class="bar-val">2+ Unique PYQs</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEMANTIC FLOW -->
+      <section class="section-card" id="semantic-flow">
+        <div class="section-header">
+          <h2 class="section-title">The Semantic Flow of an LLM</h2>
+          <span class="module-pill">End-to-End Pipeline</span>
+        </div>
+        <div class="flow-grid">
+          <div class="flow-step">
+            <div class="flow-step-num">01 • TOKENIZATION</div>
+            <h4>Text $\rightarrow$ Subword IDs</h4>
+            <p>Split text via <strong>BPE, WordPiece, or Unigram</strong>, then add token + positional embeddings.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">02 • TRANSFORMER</div>
+            <h4>Contextualize Representations</h4>
+            <p>Compute <strong>Multi-Head Attention</strong> (with pre-softmax causal masks), <strong>Add &amp; Norm</strong>, and <strong>FFN</strong>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">03 • PRE-TRAINING</div>
+            <h4>Learn Language Structure</h4>
+            <p>Train via <strong>BERT MLM</strong>, <strong>GPT Causal LM</strong>, <strong>T5 Span Corruption</strong>, or <strong>BART Denoising</strong>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">04 • ADAPTATION</div>
+            <h4>Specialize to Tasks</h4>
+            <p>Use <strong>Zero/Few-Shot</strong>, <strong>Decoder Classification</strong>, or parameter-efficient <strong>Adapters / LoRA</strong>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">05 • DECODING</div>
+            <h4>Generate Output Tokens</h4>
+            <p>Sample next tokens with <strong>Temperature $T$</strong>, <strong>Top-$k$</strong>, and <strong>Nucleus (Top-$p$)</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 1 -->
+      <section class="section-card" id="mod-1">
+        <div class="section-header">
+          <h2 class="section-title">Module 1: Tokenization &amp; Embeddings</h2>
+          <span class="weight-pill">#1 Text &amp; SA Numerical Topic</span>
+        </div>
+        <p>Before an LLM sees any math, raw text is broken into subword tokens. Exam questions frequently ask you to trace BPE merges by hand or compare BPE vs. WordPiece vs. Unigram.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Algorithm</th>
+                <th>Selection / Scoring Rule</th>
+                <th>Exam Key Facts &amp; Traps</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BPE (Byte Pair Encoding)</strong></td>
+                <td>Repeatedly merges the most frequent adjacent pair $(a, b)$: $\max \operatorname{freq}(ab)$.</td>
+                <td>Constituent tokens stay in vocab; count <strong>non-overlapping</strong> pairs carefully (e.g., <code>aaa</code> has only 1 <code>aa</code> merge!). No corpus log-prob recomputation needed.</td>
+              </tr>
+              <tr>
+                <td><strong>WordPiece</strong></td>
+                <td>Maximizes likelihood; illustrative pair score: $\operatorname{score}(a, b) = \dfrac{\operatorname{freq}(ab)}{\operatorname{freq}(a)\operatorname{freq}(b)}$.</td>
+                <td>Favors pairs that co-occur strongly <em>relative to</em> their individual counts, unlike raw-frequency BPE.</td>
+              </tr>
+              <tr>
+                <td><strong>Unigram</strong></td>
+                <td>Probabilistic segmentation $s = (t_1, \dots, t_m)$ with $P(s) = \prod_{i=1}^{m} P(t_i)$.</td>
+                <td>Top-down (starts large, prunes tokens). Highest-probability segmentation requires knowing token probabilities, not just vocabulary membership!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-head">✦ Exam Trick: Counting BPE Vocabulary Size</div>
+          If a corpus has $W$ unique words and $C$ distinct characters (e.g., <code>there is no spoon</code> $\rightarrow$ 4 words + 9 distinct chars = 13 tokens), count every unique character <em>once</em> and every merged token added per step!
+        </div>
+
+        <div class="module-cta-row">
+          <span style="font-size:0.88rem;color:var(--text-muted);">34 unique PYQs (13 MCQ • 7 MSQ • 14 SA)</span>
+          <a href="practice.html?module=mod-1" class="btn btn-primary" style="text-decoration:none;">Practice Module 1 PYQs →</a>
+        </div>
+      </section>
+
+      <!-- MODULE 2 -->
+      <section class="section-card" id="mod-2">
+        <div class="section-header">
+          <h2 class="section-title">Module 2: Transformer Architecture, Attention &amp; LayerNorm</h2>
+          <span class="weight-pill">Core Architecture &amp; SA Math</span>
+        </div>
+
+        <h3>2.1 Scaled Dot-Product &amp; Multi-Head Attention</h3>
+        <div class="formula-box">
+          <div class="formula-title">Attention, Masking &amp; Multi-Head Projection</div>
+          $$\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}} + M\right) V$$
+          $$d_k = d_v = \frac{d_{\text{model}}}{h}, \qquad \operatorname{MultiHead}(Q, K, V) = \operatorname{Concat}(\operatorname{head}_1, \dots, \operatorname{head}_h) W^O$$
+        </div>
+        <ul>
+          <li><strong>Why scale by $\sqrt{d_k}$?</strong> Prevents large dot products from pushing $\operatorname{softmax}$ into tiny-gradient saturation regions.</li>
+          <li><strong>Why mask <em>before</em> softmax ($M_{ij} = -\infty$ for $j &gt; i$)?</strong> Multiplying $\operatorname{softmax}(A) \odot M$ <em>after</em> softmax lets future logits stay in the denominator $\sum_j e^{A_{ij}}$, leaking future tokens and breaking row sum $= 1$!</li>
+          <li><strong>Attention Matrix Validity Check:</strong> For causal attention, every row must have $A_{ij} = 0$ for $j &gt; i$ <strong>and</strong> $\sum_j A_{ij} = 1$. (Watch out for rows summing to $0.90$ in exam traps!)</li>
+          <li><strong>Transformer vs. RNN Path Length:</strong> Self-attention connects any two tokens in $O(1)$ path length per layer (vs. $O(T)$ in RNNs) and parallelizes across positions during training.</li>
+        </ul>
+
+        <h3>2.2 Add &amp; Norm + Layer Normalization</h3>
+        <div class="formula-box">
+          <div class="formula-title">LayerNorm (Per-Sample Feature Statistics)</div>
+          $$\mu = \frac{1}{H}\sum_{i=1}^{H} x_i, \qquad \sigma^2 = \frac{1}{H}\sum_{i=1}^{H} (x_i - \mu)^2, \qquad \hat{x}_i = \frac{x_i - \mu}{\sqrt{\sigma^2 + \epsilon}}$$
+          $$\operatorname{SublayerOut} = \operatorname{LayerNorm}(x + \operatorname{Sublayer}(x)), \qquad \operatorname{FFN}(x) = W_2 \operatorname{ReLU}(W_1 x + b_1) + b_2$$
+        </div>
+        <div class="callout callout-example">
+          <div class="callout-head">✎ Worked Example (07 Apr 26)</div>
+          Sample $x = (1, 3, 5, 7)$: $\mu = 4$, $\sigma^2 = \frac{9+1+1+9}{4} = 5$. Maximum normalized value: $\max_i \hat{x}_i = \frac{7 - 4}{\sqrt{5}} = \frac{3}{\sqrt{5}} \approx 1.34$.
+        </div>
+
+        <div class="module-cta-row">
+          <span style="font-size:0.88rem;color:var(--text-muted);">25 unique PYQs (9 MCQ • 12 MSQ • 4 SA)</span>
+          <a href="practice.html?module=mod-2" class="btn btn-primary" style="text-decoration:none;">Practice Module 2 PYQs →</a>
+        </div>
+      </section>
+
+      <!-- MODULE 3 -->
+      <section class="section-card" id="mod-3">
+        <div class="section-header">
+          <h2 class="section-title">Module 3: Pre-Training Objectives &amp; Model Families</h2>
+          <span class="weight-pill">BERT • GPT • T5 • BART</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Architecture</th>
+                <th>Pre-Training Objective</th>
+                <th>Key Exam Nuance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BERT</strong></td>
+                <td>Encoder-only (Bidirectional)</td>
+                <td><strong>MLM</strong> (15% tokens: 80% <code>[MASK]</code>, 10% random, 10% unchanged) + NSP.</td>
+                <td>10% unchanged reduces pre-training vs. fine-tuning mismatch. Cannot do causal generation natively.</td>
+              </tr>
+              <tr>
+                <td><strong>GPT</strong></td>
+                <td>Decoder-only (Causal)</td>
+                <td><strong>Causal LM</strong>: predict $P(x_t \mid x_{&lt;t})$.</td>
+                <td>Cannot do bidirectional BERT MLM because future tokens are masked.</td>
+              </tr>
+              <tr>
+                <td><strong>T5</strong></td>
+                <td>Encoder–Decoder</td>
+                <td><strong>Span Corruption</strong> with sentinel tokens (<code>&lt;X&gt;</code>, <code>&lt;Y&gt;</code>).</td>
+                <td>Decoder generates <em>only</em> missing spans + sentinels (not full text). Frames all tasks (even regression like <code>3.8</code>) as <strong>text-to-text</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>BART</strong></td>
+                <td>Encoder–Decoder</td>
+                <td><strong>Denoising Autoencoder</strong> (text infilling, permutation, deletion).</td>
+                <td>Decoder reconstructs the <strong>entire original sequence</strong> (unlike T5's span-only target!).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-cta-row">
+          <span style="font-size:0.88rem;color:var(--text-muted);">14 unique PYQs (7 MCQ • 7 MSQ)</span>
+          <a href="practice.html?module=mod-3" class="btn btn-primary" style="text-decoration:none;">Practice Module 3 PYQs →</a>
+        </div>
+      </section>
+
+      <!-- MODULE 4 -->
+      <section class="section-card" id="mod-4">
+        <div class="section-header">
+          <h2 class="section-title">Module 4: Fine-Tuning, Adapters &amp; Transfer Learning</h2>
+          <span class="weight-pill">PEFT • Zero-Shot • Classification</span>
+        </div>
+        <ul>
+          <li><strong>Zero-Shot &amp; Few-Shot Prompting:</strong> Attempt tasks without task-specific gradient updates and avoid storing separate checkpoints per task—though it does <strong>not</strong> guarantee higher accuracy than supervised fine-tuning.</li>
+          <li><strong>Decoder-Only Classification:</strong> Feed the sequence through the causal decoder and attach a classification head to the <strong>final token's</strong> hidden state (since only the last token has attended to the entire sequence!).</li>
+          <li><strong>Adapter Fine-Tuning &amp; LoRA (PEFT):</strong> Freeze the pre-trained backbone weights and train only small bottleneck adapter layers (or low-rank matrices $W + BA$). Cuts trainable parameters dramatically while keeping base capabilities intact.</li>
+        </ul>
+
+        <div class="module-cta-row">
+          <span style="font-size:0.88rem;color:var(--text-muted);">5+ unique PYQs (3 MCQ • 2 MSQ)</span>
+          <a href="practice.html?module=mod-4" class="btn btn-primary" style="text-decoration:none;">Practice Module 4 PYQs →</a>
+        </div>
+      </section>
+
+      <!-- MODULE 5 -->
+      <section class="section-card" id="mod-5">
+        <div class="section-header">
+          <h2 class="section-title">Module 5: Decoding, Sampling &amp; Task Temperature</h2>
+          <span class="weight-pill">Generation &amp; Math</span>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">Temperature Scaling &amp; Task Sampling</div>
+          $$P(w_i) = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}, \qquad r_m = \frac{p_m^{1/T}}{\sum_j p_j^{1/T}}$$
+        </div>
+        <ul>
+          <li><strong>Temperature $T$:</strong> $T \to 0$ becomes greedy ($\arg\max$); $T = 1$ keeps original probabilities; $T &gt; 1$ flattens the distribution ($T \to \infty \implies$ uniform over positive-probability items).</li>
+          <li><strong>Top-$k$ Sampling:</strong> Keep only the $k$ highest-probability tokens, renormalize, and sample. (Fixed $k$ regardless of distribution sharpness.)</li>
+          <li><strong>Nucleus (Top-$p$) Sampling:</strong> Keep the smallest set of top tokens whose cumulative probability $\ge p$, renormalize, and sample. Adapts dynamically to flat vs. peaked distributions!</li>
+        </ul>
+
+        <div class="module-cta-row">
+          <span style="font-size:0.88rem;color:var(--text-muted);">2+ unique PYQs (2 MCQ)</span>
+          <a href="practice.html?module=mod-5" class="btn btn-primary" style="text-decoration:none;">Practice Module 5 PYQs →</a>
+        </div>
+      </section>
+
+      <!-- MODULE 6 -->
+      <section class="section-card" id="mod-6">
+        <div class="section-header">
+          <h2 class="section-title">Module 6: Visual &amp; Mixed PYQ Bank (Image-Based)</h2>
+          <span class="weight-pill">164 Image-Only PYQs</span>
+        </div>
+        <p>
+          Many 2024–2025 LLM papers store Transformer architecture diagrams, attention matrices, and BPE/LayerNorm tables inside PNG images. All 164 remaining visual PYQs are collected in Module 6's practice bank!
+        </p>
+        <div class="module-cta-row">
+          <span style="font-size:0.88rem;color:var(--text-muted);">164 unique PYQs (52 MCQ • 21 MSQ • 91 SA)</span>
+          <a href="practice.html?module=mod-6" class="btn btn-primary" style="text-decoration:none;">Practice Module 6 PYQs →</a>
+        </div>
+      </section>
+
+      <!-- QUICK DRILL -->
+      <section class="section-card" id="practice-drill">
+        <div class="section-header">
+          <h2 class="section-title">High-Yield Quick Drill</h2>
+          <span class="module-pill">Real 2026 PYQ Patterns</span>
+        </div>
+        <p>Warm up with 6 high-frequency LLM questions before diving into the full 244-question Practice Bank.</p>
+
+        <div class="quiz-box">
+          <div class="quiz-meta">
+            <span id="quizMeta">Loading...</span>
+            <span id="quizScore">Score: 0 / 6</span>
+          </div>
+          <div class="quiz-question" id="quizQuestion"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div class="quiz-controls">
+            <button class="btn btn-ghost" id="resetQuizBtn">Restart Drill</button>
+            <button class="btn btn-primary" id="nextQuizBtn">Next Question →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXAM STRATEGY -->
+      <section class="section-card" id="exam-strategy">
+        <div class="section-header">
+          <h2 class="section-title">Exam Tips, Tricks &amp; Last-Minute Formula Card</h2>
+          <span class="weight-pill">How to Ace LLM Q2</span>
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-head">1. Master the 3 Guaranteed Numericals</div>
+          Almost every LLM Quiz 2 paper includes: (1) <strong>BPE merge/vocab counting</strong>, (2) <strong>Multi-head dimension / LayerNorm $\frac{x_i - \mu}{\sqrt{\sigma^2}}$</strong>, and (3) <strong>Attention matrix row-sum &amp; causal masking</strong>. Practice these in <a href="practice.html?module=mod-1" style="color:var(--mint);">Module 1</a> and <a href="practice.html?module=mod-2" style="color:var(--mint);">Module 2</a>!
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-head">2. Classic MSQ Traps to Avoid</div>
+          <ul>
+            <li><strong>T5 vs. BART:</strong> T5's decoder generates <em>only</em> the sentinel + corrupted spans; BART's decoder reconstructs the <em>entire</em> uncorrupted sequence.</li>
+            <li><strong>Masking Before vs. After Softmax:</strong> Masking <em>after</em> softmax zeroes future weights but leaks future logits via the denominator and breaks row normalization ($\sum \ne 1$).</li>
+            <li><strong>Zero-Shot Transfer:</strong> Saves checkpoints and labels, but does <em>not</em> guarantee higher accuracy than supervised fine-tuning.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    Crafted from 39 Large Language Models Quiz 2 papers (763 questions) • Rendered with KaTeX
+  </footer>
+
+  <script src="llm.js"></script>
+</body>
+</html>
