@@ -222,20 +222,68 @@ function loadQuestion() {
 if (nextBtn) nextBtn.addEventListener('click', () => { currentIdx = (currentIdx + 1) % aiQuizData.length; loadQuestion(); });
 if (resetBtn) resetBtn.addEventListener('click', () => { currentIdx = 0; score = 0; loadQuestion(); });
 
-document.addEventListener('DOMContentLoaded', () => {
-  renderMathIn(document.body);
-  loadQuestion();
+let subjData = [];
+let activeSubjWeek = 'w5';
 
-  // Subjective answer toggles
-  document.querySelectorAll('.subj-toggle-btn').forEach(btn => {
+function renderSubjList() {
+  const list = document.getElementById('subjList');
+  if (!list) return;
+  const filtered = activeSubjWeek === 'all'
+    ? subjData
+    : subjData.filter(item => item.week === activeSubjWeek);
+
+  list.innerHTML = '';
+  filtered.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'pyq-card';
+    card.innerHTML = `
+      <div class="pyq-meta">
+        <span class="badge badge-type">#${idx + 1} • ${item.tag}</span>
+        <span class="badge badge-mark">${item.limit}</span>
+      </div>
+      <p><strong>Q:</strong> ${item.q}</p>
+      <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+      <div class="sol-box" hidden style="display:none;">
+        <div class="sol-section"><div class="sol-label ans">Model Answer (${item.limit})</div><div>${item.ans}</div></div>
+        ${item.keywords ? `<div class="sol-section"><div class="sol-label tip">Grading Keywords</div><div>${item.keywords}</div></div>` : ''}
+      </div>
+    `;
+    const btn = card.querySelector('.subj-toggle-btn');
+    const box = card.querySelector('.sol-box');
     btn.addEventListener('click', () => {
-      const box = btn.nextElementSibling;
-      if (!box) return;
       const isOpen = box.classList.toggle('open');
       box.hidden = !isOpen;
       box.style.display = isOpen ? 'block' : 'none';
       btn.textContent = isOpen ? 'Hide Model Answer' : 'Show Model Answer & Rubric';
       if (isOpen) renderMathIn(box);
     });
+    list.appendChild(card);
   });
+  renderMathIn(list);
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  renderMathIn(document.body);
+  loadQuestion();
+
+  const subjTabs = document.getElementById('subjTabs');
+  if (subjTabs) {
+    subjTabs.querySelectorAll('.practice-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        subjTabs.querySelectorAll('.practice-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeSubjWeek = tab.dataset.week;
+        renderSubjList();
+      });
+    });
+    try {
+      const res = await fetch('subjective_questions.json?v=1');
+      if (res.ok) {
+        subjData = await res.json();
+        renderSubjList();
+      }
+    } catch (e) {
+      console.error('Failed to load subjective_questions.json:', e);
+    }
+  }
 });

@@ -1,0 +1,350 @@
+[
+  {
+    "week": "quiz1",
+    "tag": "Quiz 1 Actual Q19",
+    "limit": "Max 32 Words",
+    "q": "Consider a set of words, a start word and a goal word, where each word is of length $N$ with $N$ unique letters. Adjacency means differing in exactly one position. What do you observe about the worst-case path length from start to goal?",
+    "ans": "If a path exists, the shortest path length is at most $N$ (changing one letter per step). However, if intermediate words are missing, the worst-case simple path can visit all states ($O(|V|)$).",
+    "keywords": "shortest path <= N, missing intermediate words, worst-case simple path O(|V|)"
+  },
+  {
+    "week": "quiz1",
+    "tag": "Quiz 1 Actual Q20",
+    "limit": "Max 32 Words",
+    "q": "What property of the <strong>ordinal representation</strong> makes it a good fit for genetic algorithms?",
+    "ans": "Each gene independently chooses from the remaining unvisited cities, so standard 1-point or 2-point crossover always produces a valid, duplicate-free permutation (tour) without repair.",
+    "keywords": "independent gene choices, valid permutation after crossover, no repair needed"
+  },
+  {
+    "week": "quiz1",
+    "tag": "Quiz 1 Actual Q21 & Q22",
+    "limit": "Max 8 Words",
+    "q": "(a) Name an algorithm doing <strong>“pure exploitation”</strong>. (b) Name an algorithm doing <strong>“pure exploration”</strong>.",
+    "ans": "(a) <strong>Hill Climbing</strong> (or Greedy Best-First Search). (b) <strong>Breadth-First Search</strong> (or Random Walk / Uninformed Search).",
+    "keywords": "Hill Climbing / Greedy BFS; BFS / Uninformed Search"
+  },
+
+  {
+    "week": "w5",
+    "tag": "Week 5 • Optimal Search",
+    "limit": "Max 32 Words",
+    "q": "Why does <strong>A* / Branch &amp; Bound</strong> terminate with optimality only when a goal node is <em>selected for expansion</em> from <code>OPEN</code>, rather than when it is first <em>generated</em>?",
+    "ans": "A newly generated goal may lie on a suboptimal path with higher $g$. Stopping only when the goal has the minimum $f$ on <code>OPEN</code> guarantees no cheaper unexpanded path exists.",
+    "keywords": "suboptimal path, minimum f-value on OPEN, cheaper unexpanded path"
+  },
+  {
+    "week": "w5",
+    "tag": "Week 5 • Consistency",
+    "limit": "Max 32 Words",
+    "q": "Why does a <strong>consistent (monotone)</strong> heuristic eliminate the need to re-open nodes on <code>CLOSED</code> in A* graph search?",
+    "ans": "Consistency ensures $f$-values are non-decreasing along any path, so when A* first selects a node $n$ for expansion, $g(n) = g^*(n)$ is already optimal.",
+    "keywords": "f-values non-decreasing, first expansion is optimal, g(n) = g*(n)"
+  },
+  {
+    "week": "w5",
+    "tag": "Week 5 • Dominance",
+    "limit": "Max 32 Words",
+    "q": "When does an admissible heuristic $h_2$ <strong>dominate</strong> $h_1$, and how does dominance affect the number of nodes expanded by A*?",
+    "ans": "$h_2$ dominates $h_1$ if $h_2(n) \\ge h_1(n)$ for all $n$. Every node expanded by A* with $h_2$ (except possibly ties on $f=C^*$) is also expanded with $h_1$.",
+    "keywords": "h2(n) >= h1(n), fewer or equal expansions, tie-breaking on f = C*"
+  },
+  {
+    "week": "w5",
+    "tag": "Week 5 • Special Case",
+    "limit": "Max 8 Words",
+    "q": "What search algorithm does A* reduce to when $h(n) = 0$ for every node $n$?",
+    "ans": "<strong>Uniform-Cost Search</strong> (Dijkstra's / Best-First on $g(n)$).",
+    "keywords": "Uniform-Cost Search, Dijkstra"
+  },
+  {
+    "week": "w5",
+    "tag": "Week 5 • Admissibility vs Consistency",
+    "limit": "Max 32 Words",
+    "q": "Write the mathematical inequality for <strong>consistency (monotonicity)</strong> of a heuristic $h(n)$, and state whether every consistent heuristic is admissible.",
+    "ans": "For every edge $(n, n')$, $h(n) \\le c(n, n') + h(n')$ with $h(\\text{goal}) = 0$. Yes, by induction along a shortest path, every consistent heuristic is admissible.",
+    "keywords": "h(n) <= c(n,n') + h(n'), h(goal)=0, yes admissible"
+  },
+  {
+    "week": "w5",
+    "tag": "Week 5 • Dynamic Programming Principle",
+    "limit": "Max 32 Words",
+    "q": "In <strong>Branch &amp; Bound with Dynamic Programming</strong>, why can we discard a newly found path to node $n$ if $g_{\\text{new}}(n) \\ge g_{\\text{old}}(n)$?",
+    "ans": "Because any optimal completion from $n$ to the goal depends only on $n$, not on how $n$ was reached; a higher prefix cost $g_{\\text{new}}(n)$ can never yield a better total solution.",
+    "keywords": "optimal substructure, suffix independent of prefix, higher g cannot beat old g"
+  },
+  {
+    "week": "w5",
+    "tag": "Week 5 • Inadmissible Heuristics",
+    "limit": "Max 32 Words",
+    "q": "What can go wrong if an A* heuristic <strong>overestimates</strong> $h^*(n)$ ($h(n) > h^*(n)$) at some node along the optimal path?",
+    "ans": "A* may push the optimal path down in <code>OPEN</code> and expand a suboptimal goal first, losing the guarantee of finding a minimum-cost solution.",
+    "keywords": "overestimates h*, optimal path delayed, suboptimal goal returned"
+  },
+  {
+    "week": "w5",
+    "tag": "Week 5 • Weighted A*",
+    "limit": "Max 32 Words",
+    "q": "In <strong>Weighted A*</strong> with $f(n) = g(n) + w \\cdot h(n)$ ($w > 1$), what is the trade-off between search speed and solution quality?",
+    "ans": "Higher $w$ biases search toward the goal, expanding far fewer nodes (faster), but sacrifices optimality—the returned solution cost is bounded by at most $w \\cdot C^*$.",
+    "keywords": "faster / fewer expansions, sacrifices optimality, bounded by w * C*"
+  },
+  {
+    "week": "w5",
+    "tag": "Week 5 • Tie-Breaking",
+    "limit": "Max 32 Words",
+    "q": "When multiple nodes in A*'s <code>OPEN</code> list share the same minimum $f$-value, why is breaking ties in favor of <strong>larger $g(n)$</strong> (smaller $h(n)$) preferred?",
+    "ans": "Larger $g(n)$ means the node is closer to the goal (smaller remaining $h$), so A* dives straight to a goal instead of exploring many equidistant shallow nodes on the $f=C^*$ contour.",
+    "keywords": "smaller h(n) / closer to goal, avoids expanding f=C* plateau"
+  },
+  {
+    "week": "w5",
+    "tag": "Week 5 • Infinite Graphs",
+    "limit": "Max 32 Words",
+    "q": "Give one condition under which A* is guaranteed to <strong>terminate</strong> with an optimal path even on an infinite graph (assuming a solution exists).",
+    "ans": "Every edge has cost $c(n, n') \\ge \\epsilon > 0$ (positive step cost) and finite branching factor $b$; then only finitely many nodes have $f(n) \\le C^*$.",
+    "keywords": "positive step cost >= epsilon > 0, finite branching factor, finite nodes <= C*"
+  },
+
+  {
+    "week": "w6",
+    "tag": "Week 6 • IDA*",
+    "limit": "Max 32 Words",
+    "q": "How does <strong>IDA*</strong> achieve optimality using only $O(bd)$ linear memory?",
+    "ans": "IDA* runs depth-first search bounded by an $f$-cost cutoff, increasing the next cutoff to the minimum $f$-value that exceeded the current limit, storing only the active recursion path.",
+    "keywords": "depth-first search, f-cost cutoff, minimum exceeded f, active path only"
+  },
+  {
+    "week": "w6",
+    "tag": "Week 6 • IDA* Weakness",
+    "limit": "Max 32 Words",
+    "q": "Why can <strong>IDA*</strong> suffer severe time overhead when edge costs are <strong>distinct real numbers</strong>?",
+    "ans": "If every node has a distinct $f$-value, each iteration increases the cutoff by only one node's tiny increment, causing $O(N^2)$ total node re-expansions.",
+    "keywords": "distinct f-values, cutoff increases by 1 node per iteration, quadratic re-expansions"
+  },
+  {
+    "week": "w6",
+    "tag": "Week 6 • RBFS",
+    "limit": "Max 32 Words",
+    "q": "Why does <strong>RBFS</strong> replace a node's $f$-value with the best backed-up $f$-value of its forgotten children before unwinding?",
+    "ans": "So RBFS remembers the true best $f$-cost inside the pruned subtree and knows whether re-entering that branch later is worthwhile compared to alternative paths.",
+    "keywords": "remembers best f-cost, pruned subtree, decides whether to re-expand"
+  },
+  {
+    "week": "w6",
+    "tag": "Week 6 • RBFS vs IDA*",
+    "limit": "Max 32 Words",
+    "q": "How does <strong>RBFS</strong> avoid IDA*'s worst-case behavior when all nodes have distinct real-valued $f$-costs?",
+    "ans": "RBFS only switches branches when the current path's $f$-cost exceeds the best alternative's $f$-limit, avoiding global restarts from the root on every tiny $f$-increment.",
+    "keywords": "switches at f-limit, avoids global restarts from root"
+  },
+  {
+    "week": "w6",
+    "tag": "Week 6 • SMA*",
+    "limit": "Max 32 Words",
+    "q": "When <strong>SMA*</strong> runs out of memory, which leaf node does it drop and what information does it preserve?",
+    "ans": "SMA* drops the shallowest leaf with the highest (worst) $f$-value and stores that forgotten $f$-value in its parent so the subtree can be regenerated if needed.",
+    "keywords": "highest/worst f-value, shallowest on tie, backed up in parent"
+  },
+  {
+    "week": "w6",
+    "tag": "Week 6 • SMA* Completeness",
+    "limit": "Max 32 Words",
+    "q": "What memory condition must hold for <strong>SMA*</strong> to guarantee completeness and optimality?",
+    "ans": "Available memory $M$ must be at least the depth $d$ of the shallowest optimal goal path ($M \\ge d$), so at least one full solution path fits in memory.",
+    "keywords": "M >= d, shallowest optimal goal fits in memory"
+  },
+  {
+    "week": "w6",
+    "tag": "Week 6 • SMGS",
+    "limit": "Max 32 Words",
+    "q": "In <strong>Smart Memory Graph Search (SMGS)</strong>, what is the purpose of marking edges as <em>included</em> or <em>excluded</em> when nodes are pruned from memory?",
+    "ans": "Edge-inclusion/exclusion tracks which branches remain in memory or were pruned, allowing SMGS to reconstruct the spanning tree and avoid infinite re-expansion loops in graphs.",
+    "keywords": "edge-inclusion/exclusion, spanning tree, avoid infinite re-expansion in graphs"
+  },
+  {
+    "week": "w6",
+    "tag": "Week 6 • Pathmax",
+    "limit": "Max 32 Words",
+    "q": "What is the <strong>Pathmax</strong> equation when generating child $n'$ from parent $n$ in A* or RBFS with an admissible (possibly inconsistent) heuristic?",
+    "ans": "Set $f(n') = \\max(f(n),\\, g(n') + h(n'))$, ensuring $f$-values never decrease along a path even when $h$ is inconsistent.",
+    "keywords": "max(f(n), g(n') + h(n')), non-decreasing f-values"
+  },
+  {
+    "week": "w6",
+    "tag": "Week 6 • Bidirectional Search",
+    "limit": "Max 32 Words",
+    "q": "Why doesn't <strong>Bidirectional A*</strong> always stop as soon as the forward and backward search frontiers first meet at a common node?",
+    "ans": "The first meeting node may lie on a suboptimal path; search must continue until the best path through a met node is $\\le$ the lower bound of remaining open frontiers.",
+    "keywords": "first intersection may be suboptimal, must check lower bound"
+  },
+  {
+    "week": "w6",
+    "tag": "Week 6 • Graph vs Tree Memory-Bounded Search",
+    "limit": "Max 32 Words",
+    "q": "Why do tree-based memory-bounded algorithms like <strong>IDA*</strong> and <strong>RBFS</strong> perform poorly on graphs with many cycles or multiple paths to the same state?",
+    "ans": "Without a <code>CLOSED</code> list, they cannot detect duplicate states and repeatedly re-explore the same transpositions exponentially many times.",
+    "keywords": "no CLOSED list, duplicate states / cycles, exponential re-exploration"
+  },
+
+  {
+    "week": "w7",
+    "tag": "Week 7 • Alpha–Beta Ordering",
+    "limit": "Max 32 Words",
+    "q": "Why does good <strong>move ordering</strong> improve Alpha–Beta pruning from $O(b^d)$ to $O(b^{d/2})$?",
+    "ans": "Exploring the strongest move first establishes tight $\\alpha$/$\\beta$ bounds immediately, allowing remaining sibling branches to be pruned after checking only one refutation move, effectively doubling searchable depth.",
+    "keywords": "tight alpha/beta bounds early, refutation move, doubles searchable depth"
+  },
+  {
+    "week": "w7",
+    "tag": "Week 7 • Alpha Cutoff",
+    "limit": "Max 8 Words",
+    "q": "At a <strong>MIN</strong> node with current value $v$, what inequality triggers an <strong>alpha-cutoff</strong>?",
+    "ans": "$v \\le \\alpha$ (value $\\le$ MAX ancestor's $\\alpha$).",
+    "keywords": "v <= alpha"
+  },
+  {
+    "week": "w7",
+    "tag": "Week 7 • Beta Cutoff",
+    "limit": "Max 8 Words",
+    "q": "At a <strong>MAX</strong> node with current value $v$, what inequality triggers a <strong>beta-cutoff</strong>?",
+    "ans": "$v \\ge \\beta$ (value $\\ge$ MIN ancestor's $\\beta$).",
+    "keywords": "v >= beta"
+  },
+  {
+    "week": "w7",
+    "tag": "Week 7 • Horizon Effect",
+    "limit": "Max 32 Words",
+    "q": "What is the <strong>horizon effect</strong> in game-tree search, and how does <strong>quiescence search</strong> mitigate it?",
+    "ans": "Depth-limited search misses an inevitable tactical loss just beyond its ply limit. Quiescence search extends unstable branches (e.g., captures) until a quiet position is reached.",
+    "keywords": "depth limit hides inevitable loss, extends unstable/capture branches to quiet state"
+  },
+  {
+    "week": "w7",
+    "tag": "Week 7 • SSS*",
+    "limit": "Max 32 Words",
+    "q": "How does <strong>SSS*</strong> differ from Alpha–Beta in its search strategy over a game tree?",
+    "ans": "Unlike depth-first Alpha–Beta, SSS* performs a best-first search over solution trees using a priority queue of upper bounds, never expanding more leaf nodes than Alpha–Beta.",
+    "keywords": "best-first search, solution trees, priority queue, dominates Alpha-Beta"
+  },
+  {
+    "week": "w7",
+    "tag": "Week 7 • Expectiminimax",
+    "limit": "Max 32 Words",
+    "q": "In games with randomness (like Backgammon), how are <strong>chance nodes</strong> evaluated in the Expectiminimax algorithm?",
+    "ans": "A chance node computes the probability-weighted expected value $\\sum_i P(r_i)\\,\\text{Expectiminimax}(s_i)$ over all possible random outcomes $r_i$.",
+    "keywords": "probability-weighted average / expectation over random outcomes"
+  },
+  {
+    "week": "w7",
+    "tag": "Week 7 • Evaluation Function Invariance",
+    "limit": "Max 32 Words",
+    "q": "Does applying a strictly increasing positive linear transformation $E'(s) = 2E(s) + 5$ change the move chosen by <strong>Minimax</strong>? What about <strong>Expectiminimax</strong>?",
+    "ans": "Minimax is invariant to any monotonic transformation (move unchanged). Expectiminimax is invariant only to positive <em>linear</em> transformations ($aE + b$, $a>0$), so $2E+5$ also preserves it.",
+    "keywords": "Minimax invariant to monotonic; Expectiminimax invariant to positive linear"
+  },
+  {
+    "week": "w7",
+    "tag": "Week 7 • Transposition Tables",
+    "limit": "Max 32 Words",
+    "q": "Why are <strong>transposition tables</strong> useful in chess/board-game Alpha–Beta search?",
+    "ans": "Different move sequences often reach the exact same board state; caching previously evaluated positions and their bounds avoids redundant subtree re-evaluations.",
+    "keywords": "different move orders reach same state, caches evaluated bounds"
+  },
+  {
+    "week": "w7",
+    "tag": "Week 7 • Minimax Optimality",
+    "limit": "Max 32 Words",
+    "q": "Against a <strong>suboptimal</strong> (fallible) opponent, why might Minimax not achieve the highest possible score?",
+    "ans": "Minimax assumes the opponent always plays optimally; it will not take calculated risks that exploit an opponent's known mistakes.",
+    "keywords": "assumes optimal opponent, misses opportunities to exploit mistakes"
+  },
+  {
+    "week": "w7",
+    "tag": "Week 7 • Singular Extensions",
+    "limit": "Max 32 Words",
+    "q": "What is a <strong>singular extension</strong> in game-tree search?",
+    "ans": "When one legal move at a node is clearly much better than all alternatives, search depth is selectively extended along that move to verify tactical consequences.",
+    "keywords": "one move clearly superior, selectively extend depth along forced move"
+  },
+
+  {
+    "week": "w8",
+    "tag": "Week 8 • Sussman Anomaly",
+    "limit": "Max 32 Words",
+    "q": "Why can't a strictly linear Goal Stack Planner without interleaving solve the <strong>Sussman Anomaly</strong>?",
+    "ans": "The subgoals interact non-serializably: completing either $\\text{on}(A,B)$ or $\\text{on}(B,C)$ first clobbers preconditions needed for the other, requiring interleaved actions.",
+    "keywords": "non-serializable subgoals, clobbers preconditions, requires interleaving"
+  },
+  {
+    "week": "w8",
+    "tag": "Week 8 • PSP Threats",
+    "limit": "Max 32 Words",
+    "q": "In <strong>Partial-Order Planning (PSP)</strong>, when does an action $C$ <strong>threaten</strong> a causal link $A \\xrightarrow{p} B$, and what are the two ordering resolutions?",
+    "ans": "$C$ threatens $A \\xrightarrow{p} B$ if $C$ deletes $p$ and can occur between $A$ and $B$. Resolve via <strong>promotion</strong> ($C \\prec A$) or <strong>demotion</strong> ($B \\prec C$).",
+    "keywords": "deletes p between A and B, promotion (C before A), demotion (C after B)"
+  },
+  {
+    "week": "w8",
+    "tag": "Week 8 • Graphplan Mutexes",
+    "limit": "Max 32 Words",
+    "q": "In <strong>Graphplan</strong>, state two reasons why two actions at the same action level are marked <strong>mutex</strong> (mutually exclusive).",
+    "ans": "(1) <strong>Inconsistent effects / Interference:</strong> one action deletes a precondition or effect of the other; (2) <strong>Competing needs:</strong> their preconditions are mutex at the previous literal level.",
+    "keywords": "inconsistent effects, interference, competing needs"
+  },
+  {
+    "week": "w8",
+    "tag": "Week 8 • STRIPS & Closed World",
+    "limit": "Max 32 Words",
+    "q": "What is the <strong>Closed-World Assumption</strong> in STRIPS planning?",
+    "ans": "Any ground literal not explicitly listed in the current state description is assumed to be <strong>false</strong>, avoiding the need to store all negative facts.",
+    "keywords": "unlisted literals assumed false, avoids storing negative facts"
+  },
+  {
+    "week": "w8",
+    "tag": "Week 8 • Frame Problem",
+    "limit": "Max 32 Words",
+    "q": "How do <strong>STRIPS operators</strong> (Precondition, Add, Delete lists) solve the classical <strong>Frame Problem</strong>?",
+    "ans": "STRIPS assumes every fluent not explicitly added or deleted by an action remains unchanged, eliminating the need to write frame axioms for unaffected facts.",
+    "keywords": "unmentioned fluents remain unchanged, eliminates frame axioms"
+  },
+  {
+    "week": "w8",
+    "tag": "Week 8 • Progression vs Regression",
+    "limit": "Max 32 Words",
+    "q": "Why does <strong>backward (regression)</strong> state-space planning often have a much smaller branching factor than <strong>forward (progression)</strong> planning?",
+    "ans": "Regression only considers actions whose effects achieve at least one open goal literal (relevant actions), ignoring irrelevant actions applicable to the initial state.",
+    "keywords": "relevant actions only, achieves open goal literals, ignores irrelevant actions"
+  },
+  {
+    "week": "w8",
+    "tag": "Week 8 • GSP Stack Trace",
+    "limit": "Max 32 Words",
+    "q": "In <strong>Goal Stack Planning (GSP)</strong>, what happens when the top of the stack is a <strong>compound goal</strong> $G_1 \\land G_2$?",
+    "ans": "GSP pushes the compound goal back (or keeps it as a check) and pushes the individual subgoals $G_1, G_2$ onto the stack to satisfy them one by one.",
+    "keywords": "pushes individual subgoals, re-checks compound goal after subgoals"
+  },
+  {
+    "week": "w8",
+    "tag": "Week 8 • Least Commitment",
+    "limit": "Max 32 Words",
+    "q": "What does the <strong>least-commitment principle</strong> mean in Partial-Order Planning (PSP)?",
+    "ans": "PSP delays fixing action orderings and variable bindings until forced by causal links or threat resolution, avoiding premature backtracking.",
+    "keywords": "delays ordering and binding decisions until forced, avoids backtracking"
+  },
+  {
+    "week": "w8",
+    "tag": "Week 8 • Graphplan Literal Mutex",
+    "limit": "Max 32 Words",
+    "q": "In <strong>Graphplan</strong>, when are two literals $p$ and $q$ at the same literal level marked <strong>mutex</strong>?",
+    "ans": "Either one is the negation of the other ($q = \\neg p$), or every pair of actions achieving $p$ and $q$ at the preceding action level is mutex (inconsistent support).",
+    "keywords": "negation of each other, inconsistent support (all achieving pairs mutex)"
+  },
+  {
+    "week": "w8",
+    "tag": "Week 8 • Graphplan Termination",
+    "limit": "Max 32 Words",
+    "q": "When does <strong>Graphplan</strong> conclude that <strong>no valid plan exists</strong> for a planning problem?",
+    "ans": "When the planning graph <strong>levels off</strong> (two consecutive levels are identical) and either a goal literal is missing or two goal literals remain mutex.",
+    "keywords": "graph levels off, goal missing or goal pair mutex"
+  }
+]
