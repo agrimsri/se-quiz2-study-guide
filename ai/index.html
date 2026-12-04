@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI: Search Methods Quiz 2 • Deep Study Guide &amp; Exam Playbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <a href="../index.html" class="brand">
+      <div class="brand-badge">AI</div>
+      <div>
+        <span class="brand-title">AI: Search Methods Q2</span>
+        <span class="brand-sub">45-Paper Analysis + Weeks 5–8 Slides + Subjective Prep</span>
+      </div>
+    </a>
+    <div class="topbar-actions">
+      <a href="../index.html" class="nav-pill">← All Subjects</a>
+      <a href="#analytics" class="nav-pill">Exam Analytics</a>
+      <a href="#semantic-flow" class="nav-pill">Concept Flow</a>
+      <a href="practice.html" class="nav-pill">Practice Bank (606)</a>
+      <a href="#subjective-prep" class="nav-pill">Subjective Prep</a>
+      <button class="menu-toggle" id="menuToggle">Menu</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-label">Overview</div>
+      <a href="#analytics" class="toc-link"><span class="toc-num">00</span> Exam Analytics &amp; Weightage</a>
+      <a href="#semantic-flow" class="toc-link"><span class="toc-num">00</span> Semantic Flow Map</a>
+
+      <div class="sidebar-label">Weeks 5–8 Modules</div>
+      <a href="#mod-1" class="toc-link"><span class="toc-num">01</span> Optimal Search &amp; BnB (W5)</a>
+      <a href="#mod-2" class="toc-link"><span class="toc-num">02</span> A*, wA* &amp; Space-Saving (W5–6)</a>
+      <a href="#mod-3" class="toc-link"><span class="toc-num">03</span> Game Playing: α-β &amp; SSS* (W7)</a>
+      <a href="#mod-4" class="toc-link"><span class="toc-num">04</span> Automated Planning (W8)</a>
+      <a href="#mod-5" class="toc-link"><span class="toc-num">05</span> State-Space &amp; Mixed PYQs</a>
+
+      <div class="sidebar-label">Mastery</div>
+      <a href="#subjective-prep" class="toc-link"><span class="toc-num">S</span> Quiz-1 Style Subjective Prep</a>
+      <a href="#practice-drill" class="toc-link"><span class="toc-num">Q</span> High-Yield Quick Drill</a>
+      <a href="#exam-strategy" class="toc-link"><span class="toc-num">★</span> Ace Strategy &amp; Exam Traps</a>
+    </aside>
+
+    <main class="content" id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-tag">✦ IITM BS Degree Level • AI: Search Methods for Problem Solving (45-Paper Analysis + Weeks 5–8)</div>
+        <h1>Master AI Quiz 2: Optimal Search, Games &amp; Planning</h1>
+        <p>
+          Synthesized from <strong>45 past Quiz 2 papers</strong> (<strong>1,366 questions</strong> across 11 bundles, Nov 2022 – Aug 2026), <strong>Weeks 5–8 lecture slides</strong> (Prof. Deepak Khemani), <strong>Week 8 PA solutions</strong> (GSP &amp; PSP), and this term's <strong>Quiz 1 paper</strong> featuring short <strong>8-to-32-word subjective questions</strong>.
+        </p>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-value">45</div>
+            <div class="stat-label">Exam Papers Analyzed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value lavender">1,366</div>
+            <div class="stat-label">Total Questions Parsed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value peach">606</div>
+            <div class="stat-label">Unique Practice PYQs</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value mint">351 / 111 / 144</div>
+            <div class="stat-label">MCQ / MSQ / SA (Num &amp; Text)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="section-card" id="analytics">
+        <div class="section-header">
+          <h2 class="section-title">Deep Exam Analytics &amp; Topic Weightage</h2>
+          <span class="weight-pill">Weeks 5–8 Dominance</span>
+        </div>
+        <p>
+          Quiz 2 focuses heavily on <strong>Automated Planning (Week 8)</strong>, <strong>Adversarial Game Trees (Week 7)</strong>, and <strong>Algorithm A* &amp; Space-Saving Variants (Weeks 5–6)</strong>. Many questions are comprehension-based: you trace an algorithm step-by-step on a graph, game tree, or Blocks World domain and enter exact node lists or costs.
+        </p>
+
+        <div class="bar-list">
+          <div class="bar-item">
+            <span class="bar-label">4. Automated Planning (STRIPS, GSP, PSP, Graphplan)</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+            <span class="bar-val">254 Unique PYQs</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">3. Game Playing (Minimax, α-β, SSS*)</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 44%"></div></div>
+            <span class="bar-val">111 Unique PYQs</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">5. State-Space Search &amp; Mixed PYQs</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 41%"></div></div>
+            <span class="bar-val">103 Unique PYQs</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">2. Algorithm A*, wA* &amp; Space-Saving</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 37%"></div></div>
+            <span class="bar-val">95 Unique PYQs</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">1. Optimal Solutions, BnB &amp; TSP</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 17%"></div></div>
+            <span class="bar-val">43 Unique PYQs</span>
+          </div>
+        </div>
+
+        <div class="callout trap">
+          <strong>New Term Alert (From This Term's Quiz 1 Paper):</strong> Quiz 1 introduced <strong>4 subjective Short Answer questions</strong> with strict word limits (<strong>max 8 words</strong> or <strong>max 32 words</strong>, <code>Evaluation Required For SA : No</code> — meaning human/LLM-graded!). Expect concise conceptual questions in Quiz 2 testing <em>why</em> an algorithm/property works (e.g., Sussman anomaly, consistency vs. admissibility, horizon effect, SSS* pruning, or Graphplan mutexes).
+        </div>
+      </section>
+
+      <!-- SEMANTIC FLOW -->
+      <section class="section-card" id="semantic-flow">
+        <div class="section-header">
+          <h2 class="section-title">Semantic Concept Flow (Weeks 5 → 8)</h2>
+          <span class="weight-pill">Big Picture</span>
+        </div>
+        <div class="flow-chain">
+          <span class="flow-node">Unweighted Search (BFS/DFS)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Branch &amp; Bound (Lower Bounds)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">A* &amp; wA* ($g + w\cdot h$)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Space-Saving (IDA*, RBFS, SMGS, DCBSS)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Adversarial Games (Minimax, α-β, SSS*)</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node">Automated Planning (GSP, PSP, Graphplan)</span>
+        </div>
+        <p style="margin-top: 12px;">
+          <strong>Core Thread:</strong> Moving from <em>finding any path</em> (Weeks 1–4) to <em>finding guaranteed optimal paths</em> (Week 5), <em>fitting search into bounded memory</em> (Week 6), <em>acting against an adversary</em> (Week 7), and <em>synthesizing action sequences from declarative preconditions/effects</em> (Week 8).
+        </p>
+      </section>
+
+      <!-- MODULE 1 -->
+      <section class="section-card" id="mod-1">
+        <div class="section-header">
+          <h2 class="section-title">Module 1: Optimal Solutions, Branch &amp; Bound &amp; TSP (Week 5A)</h2>
+          <a href="practice.html?module=mod-1" class="btn btn-primary">Practice 43 PYQs →</a>
+        </div>
+
+        <h3>1.1 Why BFS Fails Weighted Optimality &amp; British Museum Procedure</h3>
+        <ul>
+          <li><strong>BFS</strong> minimizes the <em>number of moves</em>, not total edge cost. When edge weights differ, a path with more edges can be cheaper.</li>
+          <li><strong>British Museum Procedure:</strong> Brute-force exploration of the entire search space to return the cheapest solution. Complete and optimal on finite graphs, but combinatorially intractable.</li>
+        </ul>
+
+        <h3>1.2 Branch &amp; Bound (B&amp;B) in Refinement &amp; State Spaces</h3>
+        <div class="formula-box">
+          $$\text{Estimated Cost}(n) = \text{Actual Cost so far } g(n) + \text{Lower Bound on remaining cost } \underline{h}(n)$$
+        </div>
+        <ul>
+          <li><strong>Pruning Rule:</strong> A lower bound never overestimates the true completion cost. Once a <em>fully specified</em> solution has cost $C_{\text{best}}$, any partial candidate with $\text{LB}(n) \ge C_{\text{best}}$ (or $> C_{\text{best}}$ if all optimal solutions are wanted) can be safely <strong>pruned</strong>.</li>
+          <li><strong>Termination:</strong> B&amp;B terminates with the optimal solution when it <em>picks</em> a fully refined solution from <code>OPEN</code> (its actual cost is $\le$ the lower bound of every remaining node on <code>OPEN</code>).</li>
+          <li><strong>Tradeoff:</strong> Tighter (higher) lower bounds prune earlier and expand fewer nodes, at the cost of extra per-node computation.</li>
+        </ul>
+
+        <h3>1.3 Travelling Salesperson Problem (TSP) via Branch &amp; Bound</h3>
+        <ul>
+          <li><strong>Refinement Space:</strong> Each node partitions a set of tours by <strong>including</strong> an edge $XY$ (left branch) or <strong>excluding</strong> it $\sim XY$ (right branch).</li>
+          <li><strong>Degree-2 &amp; Subtour Constraints:</strong> Every city must have degree $2$ in a complete tour. Premature closed cycles (subtours visiting $&lt; N$ cities) are forbidden.</li>
+          <li><strong>Search-Tree Size vs. Tour Count:</strong> For $N$ cities, there are $\binom{N}{2} = \frac{N(N-1)}{2}$ undirected edges, so the unconstrained inclusion/exclusion binary tree has $2^{\binom{N}{2}} = O(2^{N^2})$ leaves, while the number of distinct symmetric tours (ignoring rotation and reversal) is $\frac{(N-1)!}{2} = O(N!)$.</li>
+        </ul>
+
+        <div class="formula-box">
+          $$\text{Absolute TSP Lower Bound} = \frac{1}{2} \sum_{i=1}^{N} \left(\text{smallest}_1(i) + \text{smallest}_2(i)\right)$$
+        </div>
+
+        <div class="callout tip">
+          <strong>Worked TSP Lower Bound &amp; Inference Example (From Slides &amp; Past Papers):</strong><br/>
+          Suppose a 6-city TSP branch excludes $AB, AC, DA$ and includes $BE$, while excluding $DB$:
+          <br/>• Excluding $AB, AC$ leaves city $A$ with only $\{AD, AE, AF\}$; excluding $DA$ forces <strong>$AE$ and $AF$</strong> (degree 2 at $A$).
+          <br/>• When computing the row-sum LB with a fixed edge (say $CM$ of cost $1280$), force $CM$ into the two smallest entries of rows $C$ and $M$. If that creates a 3-city subtour (e.g., $C\text{-}M\text{-}B\text{-}C$), replace the closing edge with the next cheapest valid edge to tighten the LB!
+          <br/>• <strong>Key Principle:</strong> Edge inference speeds up search, but is <em>not required for correctness</em> as long as invalid subtours are pruned when formed.
+        </div>
+      </section>
+
+      <!-- MODULE 2 -->
+      <section class="section-card" id="mod-2">
+        <div class="section-header">
+          <h2 class="section-title">Module 2: Algorithm A*, wA* &amp; Space-Saving Variants (Weeks 5B–6)</h2>
+          <a href="practice.html?module=mod-2" class="btn btn-primary">Practice 95 PYQs →</a>
+        </div>
+
+        <h3>2.1 The $f(n) = g(n) + w \cdot h(n)$ Spectrum</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Weight $w$</th><th>Algorithm</th><th>Behavior &amp; Optimality</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>$w = 0$</td><td><strong>Branch &amp; Bound / Dijkstra</strong></td><td>$f(n) = g(n)$. Ignores heuristic; optimal, slow (broad frontier).</td></tr>
+              <tr><td>$w = 1$</td><td><strong>Algorithm A*</strong></td><td>$f(n) = g(n) + h(n)$. Optimal if $h$ is admissible (and consistent for graph search without re-opening).</td></tr>
+              <tr><td>$w &gt; 1$</td><td><strong>Weighted A* (wA*)</strong></td><td>Pulls greedily toward goal; expands fewer nodes, faster, but <strong>inadmissible</strong> (cost $\le w \cdot C^*$).</td></tr>
+              <tr><td>$w \to \infty$</td><td><strong>Best-First Search</strong></td><td>Purely driven by $h(n)$; fast but not optimal.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.2 Admissibility, Consistency (Monotonicity) &amp; Dominance</h3>
+        <ul>
+          <li><strong>Admissibility:</strong> $\forall n,\; h(n) \le h^*(n)$ (never overestimates true remaining cost). Guarantees A* returns an optimal path (assuming finite branching factor and positive edge costs bounded away from 0).</li>
+          <li><strong>Consistency (Monotonicity):</strong> $\forall (m, n),\; h(m) \le k(m,n) + h(n)$ and $h(G) = 0$.
+            <ul>
+              <li>Consequence 1: $f(n)$ is <strong>non-decreasing</strong> along any path: $f(m) = g(m)+h(m) \le g(m)+k(m,n)+h(n) = g(n)+h(n) = f(n)$.</li>
+              <li>Consequence 2 (<strong>"CLOSED is closed"</strong>): Whenever A* pops $n$ from <code>OPEN</code>, $g(n) = g^*(n)$ is already optimal! Case 3 (re-opening nodes on <code>CLOSED</code>) never happens.</li>
+              <li><strong>Exam Trap:</strong> Every consistent heuristic (with $h(G)=0$) is admissible, but an admissible heuristic is <em>not necessarily</em> consistent!</li>
+            </ul>
+          </li>
+          <li><strong>More Informed / Dominance:</strong> If $h_1(n) \le h_2(n) \le h^*(n)$ for all $n$, $h_2$ is more informed than $h_1$ and expands <em>no more</em> nodes than $h_1$ (excluding tie-breaking).</li>
+        </ul>
+
+        <h3>2.3 Space-Saving Variations (Week 6)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Algorithm</th><th>What It Prunes</th><th>Space</th><th>Key Mechanism &amp; Tradeoff</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>IDA*</strong> (Korf 1985)</td><td>Both (DFS)</td><td>$O(d)$</td><td>DFS with $f$-cutoff; next cutoff = min $f &gt; \text{cutoff}$. Re-expands nodes in graphs with many paths (e.g., Sequence Alignment). Incrementing by $\delta$ bounds extra cost by $\delta$.</td></tr>
+              <tr><td><strong>RBFS</strong></td><td>Both (DFS)</td><td>$O(bd)$</td><td>Tracks best alternative <code>f_limit</code>; unwinds and backs up best child $f$-value when exceeded.</td></tr>
+              <tr><td><strong>Frontier Search</strong> (Korf &amp; Zhang 2000)</td><td><code>CLOSED</code></td><td>Linear</td><td>Deletes <code>CLOSED</code>; reconstructs path via divide-and-conquer using <strong>Relay nodes</strong> at the midpoint.</td></tr>
+              <tr><td><strong>SMGS</strong> (Zhou &amp; Hansen 2003)</td><td><code>CLOSED</code></td><td>Bounded</td><td>Splits <code>CLOSED = Kernel + Boundary</code>. Deletes <code>Kernel</code> when memory fills; <code>Boundary</code> prevents leaking back and becomes a <strong>Relay</strong> layer.</td></tr>
+              <tr><td><strong>Beam Search</strong></td><td><code>OPEN</code></td><td>$O(bw)$</td><td>Keeps top-$w$ nodes per level by $f$-value. <strong>Inadmissible</strong> (can discard optimal path).</td></tr>
+              <tr><td><strong>Beam Stack Search / DCBSS</strong> (Zhou &amp; Hansen 2005)</td><td><code>OPEN</code></td><td>$O(w)$ / 3 layers</td><td><strong>Admissible!</strong> Uses a stack of $[f_{\min}, f_{\max})$ bounds to backtrack over pruned beam nodes. DCBSS stores 3 layers of width $w$.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout note">
+          <strong>Sequence Alignment Complexity Note (Week 6 Slides):</strong> In DNA sequence alignment (Match/Mismatch/Indel penalties), the state space grows <em>quadratically</em> ($O(N^2)$), so <code>OPEN</code> grows linearly while <code>CLOSED</code> grows quadratically — whereas the number of distinct paths grows combinatorially (making pure IDA* slow without duplicate detection!).
+        </div>
+      </section>
+
+      <!-- MODULE 3 -->
+      <section class="section-card" id="mod-3">
+        <div class="section-header">
+          <h2 class="section-title">Module 3: Adversarial Game Playing (Week 7)</h2>
+          <a href="practice.html?module=mod-3" class="btn btn-primary">Practice 111 PYQs →</a>
+        </div>
+
+        <h3>3.1 Minimax &amp; Alpha-Beta ($\alpha$-$\beta$) Pruning</h3>
+        <div class="formula-box">
+          $$V(n) = \begin{cases} \max_{c \in \text{children}(n)} V(c), &amp; n \text{ is MAX} \\ \min_{c \in \text{children}(n)} V(c), &amp; n \text{ is MIN} \end{cases} \qquad \text{Prune when } \alpha \ge \beta$$
+        </div>
+        <ul>
+          <li><strong>$\alpha$ (at MAX / Alpha nodes):</strong> Best (highest) value MAX can guarantee so far. Initialized to $-\infty$.</li>
+          <li><strong>$\beta$ (at MIN / Beta nodes):</strong> Best (lowest) value MIN can guarantee so far. Initialized to $+\infty$.</li>
+          <li><strong>Alpha-Cutoff vs. Beta-Cutoff:</strong>
+            <ul>
+              <li><strong>$\alpha$-cutoff:</strong> Induced by an $\alpha$-bound from a MAX ancestor below a MIN ($\beta$) node (when MIN finds a child $\le \alpha$, MAX won't choose this branch).</li>
+              <li><strong>$\beta$-cutoff:</strong> Induced by a $\beta$-bound from a MIN ancestor below a MAX ($\alpha$) node (when MAX finds a child $\ge \beta$, MIN won't choose this branch).</li>
+            </ul>
+          </li>
+          <li><strong>Move Ordering:</strong> Pruning is order-dependent! Best-case ordering reduces effective branching factor from $b$ to $\sqrt{b}$ (time $O(b^{d/2})$, doubling searchable depth).</li>
+        </ul>
+
+        <h3>3.2 Algorithm SSS* (Stockman 1979)</h3>
+        <ul>
+          <li><strong>Best-First Game Search:</strong> Searches the space of <em>solution trees (strategies)</em> using a priority queue <code>OPEN</code> of tuples <code>(node, status, h)</code> where <code>status</code> $\in \{\text{LIVE}, \text{SOLVED}\}$, sorted by descending $h$.</li>
+          <li><strong>Initialization:</strong> Push <code>(root, LIVE, +∞)</code>.</li>
+          <li><strong>Popping a <code>LIVE</code> node $N$:</strong>
+            <ul>
+              <li>If terminal: push <code>(N, SOLVED, min(h, eval(N)))</code>.</li>
+              <li>If MIN node: push <em>first</em> child as <code>LIVE</code> with bound $h$.</li>
+              <li>If MAX node: push <em>all</em> children as <code>LIVE</code> with bound $h$ (forming strategy clusters).</li>
+            </ul>
+          </li>
+          <li><strong>Popping a <code>SOLVED</code> node $N$:</strong>
+            <ul>
+              <li>If $N = \text{root}$: <strong>Terminate!</strong> $h$ is the exact minimax value.</li>
+              <li>If $N$ is a child of a MIN node and has a next sibling: push next sibling as <code>LIVE</code> with bound $h$.</li>
+              <li>If $N$ is a child of a MAX node (or last child of MIN): push parent as <code>SOLVED</code> with bound $h$, and <strong>prune</strong> any remaining siblings/descendants of that MAX node from <code>OPEN</code>!</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="callout trap">
+          <strong>Exam Trap (SSS*):</strong> Distinguish between a horizon node <strong>pruned from the queue</strong> vs. one <strong>popped for processing</strong>! In Quiz 2 questions, you are often asked to list the <code>SOLVED</code> horizon nodes <em>removed by pruning</em> (not popped).
+        </div>
+
+        <h3>3.3 Horizon Effect &amp; Quiescence Search</h3>
+        <ul>
+          <li><strong>Horizon Effect:</strong> Depth-limited search cannot see an inevitable tactical loss just beyond its ply limit, so it plays delaying "sacrificial" moves to push the loss past the horizon.</li>
+          <li><strong>Mitigation:</strong> <strong>Quiescence Search</strong> extends search beyond the nominal depth limit in tactically unstable (non-quiescent) positions (e.g., captures/checks) until a quiet state is reached.</li>
+        </ul>
+      </section>
+
+      <!-- MODULE 4 -->
+      <section class="section-card" id="mod-4">
+        <div class="section-header">
+          <h2 class="section-title">Module 4: Automated Planning (Week 8)</h2>
+          <a href="practice.html?module=mod-4" class="btn btn-primary">Practice 254 PYQs →</a>
+        </div>
+
+        <h3>4.1 STRIPS Representation &amp; Blocks World</h3>
+        <p>A STRIPS operator consists of <strong>Preconditions</strong> (must hold to apply), an <strong>Add List</strong> (becomes true), and a <strong>Delete List</strong> (becomes false). Standard Blocks World actions:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Action</th><th>Preconditions</th><th>Add List</th><th>Delete List</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Pickup(X)</code></td><td><code>onTable(X), clear(X), armEmpty</code></td><td><code>holding(X)</code></td><td><code>onTable(X), armEmpty</code> (note: <code>clear(X)</code> may be kept or deleted by convention)</td></tr>
+              <tr><td><code>Putdown(X)</code></td><td><code>holding(X)</code></td><td><code>onTable(X), clear(X), armEmpty</code></td><td><code>holding(X)</code></td></tr>
+              <tr><td><code>Unstack(X,Y)</code></td><td><code>on(X,Y), clear(X), armEmpty</code></td><td><code>holding(X), clear(Y)</code></td><td><code>on(X,Y), armEmpty</code></td></tr>
+              <tr><td><code>Stack(X,Y)</code></td><td><code>holding(X), clear(Y)</code></td><td><code>on(X,Y), clear(X), armEmpty</code></td><td><code>holding(X), clear(Y)</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4.2 Goal Stack Planning (GSP) &amp; The Sussman Anomaly</h3>
+        <ul>
+          <li><strong>How GSP Works:</strong> Pushes the goal conjunction onto a stack, then pops items:
+            <ul>
+              <li>If top is a <em>true</em> proposition/conjunction in current state $S$: pop it.</li>
+              <li>If top is a <em>false</em> goal $g$: pop $g$, push an action $a$ that adds $g$, then push $\text{pre}(a)$ (and its individual preconditions).</li>
+              <li>If top is an <em>action</em> $a$: pop $a$, append to plan $\pi$, and progress $S \leftarrow \text{Progress}(S, a)$.</li>
+            </ul>
+          </li>
+          <li><strong>Sussman Anomaly:</strong> Initial state has $C$ on $A$, $B$ on table; Goal is $\text{on}(A,B) \land \text{on}(B,C)$. Subgoals are <strong>non-serializable</strong>: solving either subgoal completely first clobbers the other. Optimal solution requires <strong>interleaving</strong>: <code>Unstack(C,A) → Putdown(C) → Pickup(B) → Stack(B,C) → Pickup(A) → Stack(A,B)</code>.</li>
+        </ul>
+
+        <div class="callout tip">
+          <strong>Worked Week 8 PA (GSP) Trace:</strong><br/>
+          Given $S_0 = \{\text{otA, otE, otC, onDA, onBE, cD, cB, cC, ae}\}$ and Goal $G = \{\text{onAC, onBD}\}$:<br/>
+          Push $\text{onBD}$; $\text{onAC}$; $\{\text{onAC, onBD}\}$. Pop $\text{onBD}$ (false) $\to$ push $\text{sBD}$ &amp; $\text{pre}(\text{sBD}) = \{\text{hB, cD}\}$. $\text{cD}$ is true; $\text{hB}$ is false $\to$ push $\text{uBE}$ &amp; $\text{pre}(\text{uBE})$. All preconditions of $\text{uBE}$ hold! Execute $\pi = [\text{uBE}, \text{sBD}]$, then solve $\text{onAC}$ via $\text{uDA} \to \text{pdD} \to \text{puA} \to \text{sAC}$!
+        </div>
+
+        <h3>4.3 Partial-Order Planning (PSP) &amp; Means-Ends Analysis</h3>
+        <ul>
+          <li><strong>Partial Plan:</strong> $\pi = \langle A, O, L, B \rangle$ where $A$ = actions (including $A_0, A_\infty$), $O$ = ordering constraints ($A_i \prec A_j$), $L$ = causal links ($A_i \xrightarrow{p} A_j$), $B$ = variable bindings.</li>
+          <li><strong>Threats (Clobbering):</strong> An action $C$ threatens causal link $A_i \xrightarrow{p} A_j$ if $C$ deletes $p$ and can be ordered between $A_i$ and $A_j$. Resolved by:
+            <ul>
+              <li><strong>Demotion:</strong> $C \prec A_i$ (move $C$ before producer $A_i$).</li>
+              <li><strong>Promotion:</strong> $A_j \prec C$ (move $C$ after consumer $A_j$).</li>
+            </ul>
+          </li>
+          <li><strong>Means-Ends Analysis (GPS):</strong> Newell &amp; Simon's heuristic: measure the <em>largest difference</em> between current state and goal, select an operator that reduces that difference, and recursively solve its preconditions.</li>
+        </ul>
+
+        <h3>4.4 Algorithm Graphplan (Blum &amp; Furst 1995)</h3>
+        <ul>
+          <li><strong>Two-Stage Planning:</strong> (1) Build a layered <strong>Planning Graph</strong> $P_0, A_0, P_1, A_1, \dots$ using all applicable actions + <strong>No-op</strong> (persistence) actions; (2) Search backward via DFS for a valid plan once all goals appear in $P_i$ and are <strong>non-mutex</strong>.</li>
+          <li><strong>Three Action Mutex Rules (in $A_i$):</strong>
+            <ol>
+              <li><strong>Inconsistent Effects:</strong> One action negates an effect of the other.</li>
+              <li><strong>Interference:</strong> One action deletes a precondition of the other.</li>
+              <li><strong>Competing Needs:</strong> Their preconditions are mutex in $P_i$.</li>
+            </ol>
+          </li>
+          <li><strong>Proposition Mutex (in $P_{i+1}$):</strong> Two propositions $p, q$ are mutex if <strong>Inconsistent Support</strong> holds (every pair of actions producing $p$ and $q$ is mutex, and neither is both produced by a single action).</li>
+          <li><strong>Monotonicity:</strong> Once two propositions/actions become non-mutex, they remain non-mutex in all subsequent layers (thanks to No-op actions).</li>
+        </ul>
+      </section>
+
+      <!-- MODULE 5 -->
+      <section class="section-card" id="mod-5">
+        <div class="section-header">
+          <h2 class="section-title">Module 5: State-Space Search &amp; Mixed PYQs</h2>
+          <a href="practice.html?module=mod-5" class="btn btn-primary">Practice 103 PYQs →</a>
+        </div>
+        <ul>
+          <li><strong>MoveGen &amp; RemoveSeen:</strong> <code>MoveGen(n)</code> returns neighbors in the specified tie-breaking order (often alphabetical). <code>RemoveSeen</code> drops neighbors already in <code>OPEN</code> or <code>CLOSED</code>.</li>
+          <li><strong>Algorithm Behavior Recap:</strong>
+            <ul>
+              <li><strong>BFS (FIFO <code>OPEN</code>):</strong> Optimal in <em>number of steps</em> for unweighted graphs; complete.</li>
+              <li><strong>DFS (LIFO <code>OPEN</code>):</strong> Low memory $O(d)$, not optimal, can get trapped in deep/infinite branches.</li>
+              <li><strong>Best-First Search (Priority Queue by $h(n)$):</strong> Purely heuristic-driven; fast but not optimal.</li>
+              <li><strong>Hill Climbing (Local Search):</strong> Keeps only current best neighbor (pure exploitation); gets stuck in local optima / plateaus / ridges (returns <code>NIL</code> if no better neighbor).</li>
+            </ul>
+          </li>
+          <li><strong>TSP Representations (from Quiz 1):</strong>
+            <ul>
+              <li><strong>Adjacency:</strong> City at index $i$ points to next city $A[i]$.</li>
+              <li><strong>Path:</strong> Sequence of cities visited in order $P = (c_1, c_2, \dots, c_N)$.</li>
+              <li><strong>Ordinal:</strong> Position of next city in a shrinking list of unvisited cities — <em>classical 1-point/2-point crossover always produces a valid tour!</em></li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- SUBJECTIVE PREP -->
+      <section class="section-card" id="subjective-prep">
+        <div class="section-header">
+          <h2 class="section-title">Quiz-1 Style Subjective Question Prep (8–32 Words)</h2>
+          <span class="weight-pill">New Term Format</span>
+        </div>
+        <p>
+          This term's Quiz 1 paper introduced short, precision-graded subjective questions (<code>Max Word Count: 8</code> or <code>32</code>). Practice writing tight, unambiguous answers below, then reveal the model answer &amp; grading rubric.
+        </p>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Quiz 1 Actual Q19</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> Consider a set of words, a start word and a goal word, where each word is of length $N$ with $N$ unique letters. Adjacency means differing in exactly one position. What do you observe about the worst-case path length from start to goal?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>If a path exists, the shortest path length is at most $N$ (changing one letter per step). However, if intermediate words are missing, the worst-case simple path can visit all states ($O(|V|)$).</div></div>
+          </div>
+        </div>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Quiz 1 Actual Q20</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> What property of the <strong>ordinal representation</strong> makes it a good fit for genetic algorithms?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>Each gene independently chooses from the remaining unvisited cities, so standard 1-point or 2-point crossover always produces a valid, duplicate-free permutation (tour) without repair.</div></div>
+          </div>
+        </div>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Quiz 1 Actual Q21 &amp; Q22</span>
+            <span class="badge badge-mark">Max 8 Words</span>
+          </div>
+          <p><strong>Q:</strong> (a) Name an algorithm doing <strong>“pure exploitation”</strong>. (b) Name an algorithm doing <strong>“pure exploration”</strong>.</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answers (≤ 8 words each)</div><div>(a) <strong>Hill Climbing</strong> (or Greedy Best-First Search).<br/>(b) <strong>Breadth-First Search</strong> (or Random Walk / Uninformed Search).</div></div>
+          </div>
+        </div>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Quiz 2 Predicted • Week 5–6</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> Why does a <strong>consistent (monotone)</strong> heuristic eliminate the need to re-open nodes on <code>CLOSED</code> in A* graph search?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>Consistency ensures $f$-values are non-decreasing along any path, so when A* first selects a node $n$ for expansion, $g(n) = g^*(n)$ is already optimal.</div></div>
+          </div>
+        </div>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Quiz 2 Predicted • Week 7</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> What is the <strong>horizon effect</strong> in game-tree search, and how does <strong>quiescence search</strong> mitigate it?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>Depth-limited search misses an inevitable tactical loss just beyond its ply limit. Quiescence search extends unstable branches (e.g., captures) until a quiet position is reached.</div></div>
+          </div>
+        </div>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Quiz 2 Predicted • Week 8</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> Why can't a strictly linear Goal Stack Planner without interleaving solve the <strong>Sussman Anomaly</strong>?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>The subgoals interact non-serializably: completing either $\text{on}(A,B)$ or $\text{on}(B,C)$ first clobbers preconditions needed for the other, requiring interleaved actions.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK DRILL -->
+      <section class="section-card" id="practice-drill">
+        <div class="section-header">
+          <h2 class="section-title">High-Yield Quick Drill (10 Core Questions)</h2>
+          <span class="weight-pill" id="quizScore">Score: 0 / 10</span>
+        </div>
+        <div class="quiz-box">
+          <div class="quiz-meta" id="quizMeta"></div>
+          <div class="quiz-q" id="quizQuestion"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div style="margin-top: 16px; display: flex; gap: 10px;">
+            <button class="btn btn-primary" id="nextQuizBtn">Next Question →</button>
+            <button class="btn btn-ghost" id="resetQuizBtn">Reset Drill</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACE STRATEGY -->
+      <section class="section-card" id="exam-strategy">
+        <div class="section-header">
+          <h2 class="section-title">Ace Strategy &amp; Top Exam Traps</h2>
+          <span class="weight-pill">100% Readiness</span>
+        </div>
+        <ul>
+          <li><strong>1. Read SA Formatting Rules Twice:</strong> In AI exams, <code>SA</code> questions often require <code>NO SPACES, TABS, BRACKETS</code> (e.g., <code>S,B,D,G</code> or <code>C,I,K</code>) and specify <em>alphabetical</em> or <em>ascending</em> order.</li>
+          <li><strong>2. Distinguish "Pruned" vs. "Popped" in SSS* &amp; α-β:</strong> In α-β, check traversal direction (left-to-right vs. right-to-left) and whether the question asks for <em>alpha-cut</em> vs. <em>beta-cut</em> pruned leaves. In SSS*, list <code>SOLVED</code> horizon nodes <em>removed by pruning</em>, not popped.</li>
+          <li><strong>3. Admissible $\neq$ Consistent:</strong> Never assume an admissible heuristic is consistent. Only consistency guarantees no re-opening of <code>CLOSED</code> nodes.</li>
+          <li><strong>4. GSP vs. PSP on Sussman Anomaly:</strong> Both can solve it <em>if</em> GSP allows backtracking/interleaving; standard linear GSP without interleaving loops or undoes its own work.</li>
+          <li><strong>5. Subjective Word Limits:</strong> Keep answers crisp, technical, and strictly under the 8-word or 32-word cap — state the exact mechanism ("non-decreasing $f$-values", "clobbering preconditions", "no repair needed").</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    AI: Search Methods for Problem Solving Quiz 2 Study Guide • 45 Past Papers + Weeks 5–8 Slides
+  </footer>
+
+  <script src="ai.js?v=1"></script>
+</body>
+</html>
