@@ -166,6 +166,8 @@ function renderQuestionCard(q, idx) {
 
   const solBox = document.createElement('div');
   solBox.className = 'sol-box';
+  solBox.hidden = true;
+  solBox.style.display = 'none';
 
   let solHtml = '';
   if (sol.concepts) {
@@ -187,6 +189,8 @@ function renderQuestionCard(q, idx) {
 
   solBtn.addEventListener('click', () => {
     const isOpen = solBox.classList.toggle('open');
+    solBox.hidden = !isOpen;
+    solBox.style.display = isOpen ? 'block' : 'none';
     solBtn.textContent = isOpen
       ? 'Hide Solution'
       : (hasPdfSol ? 'Show Explained Solution (CS3002 Book)' : 'Show Answer & Hint');
