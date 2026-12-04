@@ -499,6 +499,167 @@
             <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>The subgoals interact non-serializably: completing either $\text{on}(A,B)$ or $\text{on}(B,C)$ first clobbers preconditions needed for the other, requiring interleaved actions.</div></div>
           </div>
         </div>
+
+        <h3 style="margin-top:26px;">Week 5 Subjective Questions • Optimal Search &amp; A*</h3>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Week 5 Slides • Optimal Search</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> Why does <strong>A* / Branch &amp; Bound</strong> terminate with optimality only when a goal node is <em>selected for expansion</em> from <code>OPEN</code>, rather than when it is first <em>generated</em>?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>A newly generated goal may lie on a suboptimal path with higher $g$. Stopping only when the goal has the minimum $f$ on <code>OPEN</code> guarantees no cheaper unexpanded path exists.</div></div>
+            <div class="sol-section"><div class="sol-label tip">Grading Keywords</div><div>suboptimal path, minimum $f$-value on OPEN, cheaper unexpanded path</div></div>
+          </div>
+        </div>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Week 5 Slides • Heuristics</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> When does an admissible heuristic $h_2$ <strong>dominate</strong> $h_1$, and how does dominance affect the number of nodes expanded by A*?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>$h_2$ dominates $h_1$ if $h_2(n) \ge h_1(n)$ for all $n$. Every node expanded by A* with $h_2$ (except possibly ties on $f=C^*$) is also expanded with $h_1$.</div></div>
+            <div class="sol-section"><div class="sol-label tip">Grading Keywords</div><div>$h_2(n) \ge h_1(n)$, fewer or equal expansions, tie-breaking on $f = C^*$</div></div>
+          </div>
+        </div>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Week 5 Slides • Special Cases</span>
+            <span class="badge badge-mark">Max 8 Words</span>
+          </div>
+          <p><strong>Q:</strong> What search algorithm does A* reduce to when $h(n) = 0$ for every node $n$?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 8 words)</div><div><strong>Uniform-Cost Search</strong> (Dijkstra's / Best-First on $g(n)$).</div></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px;">Week 6 Subjective Questions • Memory-Bounded A*</h3>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Week 6 Slides • IDA*</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> How does <strong>IDA*</strong> achieve optimality using only $O(bd)$ linear memory?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>IDA* runs depth-first search bounded by an $f$-cost cutoff, increasing the next cutoff to the minimum $f$-value that exceeded the current limit, storing only the active recursion path.</div></div>
+            <div class="sol-section"><div class="sol-label tip">Grading Keywords</div><div>depth-first search, $f$-cost threshold/cutoff, minimum exceeded $f$, active path only</div></div>
+          </div>
+        </div>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Week 6 Slides • RBFS</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> Why does <strong>RBFS</strong> replace a node's $f$-value with the best backed-up $f$-value of its forgotten children before unwinding?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>So RBFS remembers the true best $f$-cost inside the pruned subtree and knows whether re-entering that branch later is worthwhile compared to alternative paths.</div></div>
+            <div class="sol-section"><div class="sol-label tip">Grading Keywords</div><div>remembers best $f$-cost, pruned/forgotten subtree, decides whether to re-expand</div></div>
+          </div>
+        </div>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Week 6 Slides • SMA*</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> When <strong>SMA*</strong> runs out of memory, which leaf node does it drop and what information does it preserve?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>SMA* drops the shallowest leaf with the highest (worst) $f$-value and stores that forgotten $f$-value in its parent so the subtree can be regenerated if needed.</div></div>
+            <div class="sol-section"><div class="sol-label tip">Grading Keywords</div><div>worst/highest $f$-value, shallowest on tie, backed up in parent</div></div>
+          </div>
+        </div>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Week 6 Slides • SMGS</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> In <strong>Smart Memory Graph Search (SMGS)</strong>, what is the purpose of marking edges as <em>included</em> or <em>excluded</em> when nodes are pruned from memory?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>Edge-inclusion/exclusion tracks which branches remain in memory or were pruned, allowing SMGS to reconstruct the spanning tree and avoid infinite re-expansion loops in graphs.</div></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px;">Week 7 Subjective Questions • Game Playing</h3>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Week 7 Slides • Alpha–Beta</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> Why does good <strong>move ordering</strong> improve Alpha–Beta pruning from $O(b^d)$ to $O(b^{d/2})$?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>Exploring the strongest move first establishes tight $\alpha$/$\beta$ bounds immediately, allowing remaining sibling branches to be pruned after checking only one refutation move, effectively doubling searchable depth.</div></div>
+            <div class="sol-section"><div class="sol-label tip">Grading Keywords</div><div>tight $\alpha$/$\beta$ bounds early, refutation move, doubles searchable depth</div></div>
+          </div>
+        </div>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Week 7 Slides • Alpha–Beta</span>
+            <span class="badge badge-mark">Max 8 Words</span>
+          </div>
+          <p><strong>Q:</strong> At a <strong>MIN</strong> node with current value $v$, what inequality triggers an <strong>alpha-cutoff</strong>?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 8 words)</div><div>$v \le \alpha$ (value $\le$ MAX ancestor's $\alpha$).</div></div>
+          </div>
+        </div>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Week 7 Slides • SSS*</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> How does <strong>SSS*</strong> differ from Alpha–Beta in its search strategy over a game tree?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>Unlike depth-first Alpha–Beta, SSS* performs a best-first search over solution trees using a priority queue of upper bounds, never expanding more leaf nodes than Alpha–Beta.</div></div>
+            <div class="sol-section"><div class="sol-label tip">Grading Keywords</div><div>best-first search, solution trees, priority queue, dominates Alpha–Beta in leaf evaluations</div></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px;">Week 8 Subjective Questions • Automated Planning</h3>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Week 8 Slides &amp; PA • PSP</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> In <strong>Partial-Order Planning (PSP)</strong>, when does an action $C$ <strong>threaten</strong> a causal link $A \xrightarrow{p} B$, and what are the two ordering resolutions?</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>$C$ threatens $A \xrightarrow{p} B$ if $C$ deletes $p$ and can occur between $A$ and $B$. Resolve via <strong>promotion</strong> ($C \prec A$) or <strong>demotion</strong> ($B \prec C$).</div></div>
+            <div class="sol-section"><div class="sol-label tip">Grading Keywords</div><div>deletes $p$ between $A$ and $B$, promotion ($C$ before $A$), demotion ($C$ after $B$)</div></div>
+          </div>
+        </div>
+
+        <div class="pyq-card">
+          <div class="pyq-meta">
+            <span class="badge badge-type">Week 8 Slides • Graphplan</span>
+            <span class="badge badge-mark">Max 32 Words</span>
+          </div>
+          <p><strong>Q:</strong> In <strong>Graphplan</strong>, state two reasons why two actions at the same action level are marked <strong>mutex</strong> (mutually exclusive).</p>
+          <button class="btn btn-ghost subj-toggle-btn">Show Model Answer &amp; Rubric</button>
+          <div class="sol-box" hidden style="display:none;">
+            <div class="sol-section"><div class="sol-label ans">Model Answer (≤ 32 words)</div><div>(1) <strong>Inconsistent effects / Interference:</strong> one action deletes a precondition or effect of the other; (2) <strong>Competing needs:</strong> their preconditions are mutex at the previous literal level.</div></div>
+            <div class="sol-section"><div class="sol-label tip">Grading Keywords</div><div>inconsistent effects, interference, competing needs</div></div>
+          </div>
+        </div>
       </section>
 
       <!-- QUICK DRILL -->
