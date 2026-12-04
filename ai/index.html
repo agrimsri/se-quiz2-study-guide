@@ -10,7 +10,30 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles.css?v=3" />
+  <style>
+    .flow-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .flow-node {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(137, 180, 250, 0.12);
+      border: 1px solid rgba(137, 180, 250, 0.32);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .flow-arrow {
+      color: var(--peach);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+  </style>
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -118,7 +141,7 @@
           </div>
         </div>
 
-        <div class="callout trap">
+        <div class="callout callout-trap">
           <strong>New Term Alert (From This Term's Quiz 1 Paper):</strong> Quiz 1 introduced <strong>4 subjective Short Answer questions</strong> with strict word limits (<strong>max 8 words</strong> or <strong>max 32 words</strong>, <code>Evaluation Required For SA : No</code> — meaning human/LLM-graded!). Expect concise conceptual questions in Quiz 2 testing <em>why</em> an algorithm/property works (e.g., Sussman anomaly, consistency vs. admissibility, horizon effect, SSS* pruning, or Graphplan mutexes).
         </div>
       </section>
@@ -242,7 +265,7 @@
           </table>
         </div>
 
-        <div class="callout note">
+        <div class="callout callout-tip">
           <strong>Sequence Alignment Complexity Note (Week 6 Slides):</strong> In DNA sequence alignment (Match/Mismatch/Indel penalties), the state space grows <em>quadratically</em> ($O(N^2)$), so <code>OPEN</code> grows linearly while <code>CLOSED</code> grows quadratically — whereas the number of distinct paths grows combinatorially (making pure IDA* slow without duplicate detection!).
         </div>
       </section>
@@ -290,7 +313,7 @@
           </li>
         </ul>
 
-        <div class="callout trap">
+        <div class="callout callout-trap">
           <strong>Exam Trap (SSS*):</strong> Distinguish between a horizon node <strong>pruned from the queue</strong> vs. one <strong>popped for processing</strong>! In Quiz 2 questions, you are often asked to list the <code>SOLVED</code> horizon nodes <em>removed by pruning</em> (not popped).
         </div>
 
@@ -486,7 +509,7 @@
         </div>
         <div class="quiz-box">
           <div class="quiz-meta" id="quizMeta"></div>
-          <div class="quiz-q" id="quizQuestion"></div>
+          <div class="quiz-question" id="quizQuestion"></div>
           <div class="quiz-options" id="quizOptions"></div>
           <div class="quiz-feedback" id="quizFeedback"></div>
           <div style="margin-top: 16px; display: flex; gap: 10px;">
@@ -517,6 +540,6 @@
     AI: Search Methods for Problem Solving Quiz 2 Study Guide • 45 Past Papers + Weeks 5–8 Slides
   </footer>
 
-  <script src="ai.js?v=1"></script>
+  <script src="ai.js?v=2"></script>
 </body>
 </html>

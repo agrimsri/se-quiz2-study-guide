@@ -48,7 +48,7 @@ function renderMathIn(el) {
 const aiQuizData = [
   {
     tag: "Week 5 • Branch & Bound TSP",
-    q: "For $N$ cities in an undirected TSP, what is the leaf count of the **edge-inclusion/exclusion** binary refinement tree vs. the number of **distinct symmetric tours**?",
+    q: "For $N$ cities in an undirected TSP, what is the leaf count of the <strong>edge-inclusion/exclusion</strong> binary refinement tree vs. the number of <strong>distinct symmetric tours</strong>?",
     options: [
       "Refinement tree: $2^N$; Distinct tours: $N!$",
       "Refinement tree: $2^{\\binom{N}{2}}$; Distinct tours: $\\frac{(N-1)!}{2}$",
@@ -60,7 +60,7 @@ const aiQuizData = [
   },
   {
     tag: "Week 5 • A* Admissibility & Consistency",
-    q: "Which statement about **Consistency (Monotonicity)** $h(m) \\le k(m,n) + h(n)$ in A* graph search is **TRUE**?",
+    q: "Which statement about <strong>Consistency (Monotonicity)</strong> $h(m) \\le k(m,n) + h(n)$ in A* graph search is <strong>TRUE</strong>?",
     options: [
       "Consistent heuristics are admissible, and when A* expands $n$, $g(n) = g^*(n)$ so CLOSED nodes never need re-opening",
       "Admissible heuristics are always consistent",
@@ -84,19 +84,19 @@ const aiQuizData = [
   },
   {
     tag: "Week 6 • Space-Saving A*",
-    q: "How does **Smart Memory Graph Search (SMGS)** reduce the quadratic growth of the `CLOSED` list while preventing search from leaking back?",
+    q: "How does <strong>Smart Memory Graph Search (SMGS)</strong> reduce the quadratic growth of the <code>CLOSED</code> list while preventing search from leaking back?",
     options: [
-      "It deletes `OPEN` entirely and uses random restarts",
-      "It partitions `CLOSED = Kernel + Boundary`, keeping only `Boundary` (and relay) nodes when memory runs out",
+      "It deletes <code>OPEN</code> entirely and uses random restarts",
+      "It partitions <code>CLOSED = Kernel + Boundary</code>, keeping only <code>Boundary</code> (and relay) nodes when memory runs out",
       "It converts the graph into a tree by duplicating states",
       "It uses a fixed beam width $w$ at every depth"
     ],
     answer: 1,
-    explain: "In SMGS (Zhou & Hansen 2003), `Boundary` nodes in `CLOSED` are sufficient to block search from leaking back into the explored `Kernel`. When memory fills, `Kernel` is pruned and `Boundary` becomes a `Relay` layer."
+    explain: "In SMGS (Zhou & Hansen 2003), <code>Boundary</code> nodes in <code>CLOSED</code> are sufficient to block search from leaking back into the explored <code>Kernel</code>. When memory fills, <code>Kernel</code> is pruned and <code>Boundary</code> becomes a <code>Relay</code> layer."
   },
   {
     tag: "Week 6 • Beam Search vs. Beam Stack Search",
-    q: "Why is **Beam Stack Search** (Zhou & Hansen 2005) admissible whereas standard **Beam Search** is not?",
+    q: "Why is <strong>Beam Stack Search</strong> (Zhou & Hansen 2005) admissible whereas standard <strong>Beam Search</strong> is not?",
     options: [
       "Beam Stack Search uses $w = \\infty$",
       "Beam Stack Search maintains a stack of $[f_{\\min}, f_{\\max})$ intervals to backtrack and explore pruned layers",
@@ -108,7 +108,7 @@ const aiQuizData = [
   },
   {
     tag: "Week 7 • Alpha-Beta Pruning",
-    q: "When does **Alpha-Beta pruning** prune the remaining children of a node during left-to-right DFS?",
+    q: "When does <strong>Alpha-Beta pruning</strong> prune the remaining children of a node during left-to-right DFS?",
     options: [
       "Only when $\\alpha < \\beta$",
       "When $\\alpha \\ge \\beta$ (an $\\alpha$-cut below a MIN node or a $\\beta$-cut below a MAX node)",
@@ -120,7 +120,7 @@ const aiQuizData = [
   },
   {
     tag: "Week 7 • Algorithm SSS*",
-    q: "In **Algorithm SSS*** (Stockman 1979), what does it mean when the **root** node pops from the priority queue with status `SOLVED`?",
+    q: "In <strong>Algorithm SSS</strong>* (Stockman 1979), what does it mean when the <strong>root</strong> node pops from the priority queue with status <code>SOLVED</code>?",
     options: [
       "The search failed and must restart with a deeper ply",
       "The optimal minimax value of the game tree has been found and SSS* terminates",
@@ -128,35 +128,35 @@ const aiQuizData = [
       "A horizon effect occurred"
     ],
     answer: 1,
-    explain: "SSS* performs best-first search over strategy clusters (`LIVE` and `SOLVED` nodes). When `(root, SOLVED, h)` is popped from the head of `OPEN`, its bound $h$ is the exact minimax value."
+    explain: "SSS* performs best-first search over strategy clusters (<code>LIVE</code> and <code>SOLVED</code> nodes). When <code>(root, SOLVED, h)</code> is popped from the head of <code>OPEN</code>, its bound $h$ is the exact minimax value."
   },
   {
     tag: "Week 8 • Goal Stack Planning & Sussman Anomaly",
-    q: "Why does **Goal Stack Planning (GSP)** struggle with the **Sussman Anomaly** (`on(A,B) ∧ on(B,C)`) unless it interleaves subgoals?",
+    q: "Why does <strong>Goal Stack Planning (GSP)</strong> struggle with the <strong>Sussman Anomaly</strong> (<code>on(A,B) ∧ on(B,C)</code>) unless it interleaves subgoals?",
     options: [
       "Because STRIPS has no delete list",
-      "Because achieving one subgoal (`on(A,B)` or `on(B,C)`) clobbers the preconditions needed for the other if solved linearly without interleaving",
-      "Because GSP cannot use `Unstack`",
+      "Because achieving one subgoal (<code>on(A,B)</code> or <code>on(B,C)</code>) clobbers the preconditions needed for the other if solved linearly without interleaving",
+      "Because GSP cannot use <code>Unstack</code>",
       "Because Blocks World has infinite states"
     ],
     answer: 1,
-    explain: "The Sussman Anomaly is a classic **non-serializable** goal interaction: solving `on(A,B)` first blocks `B` or `C`, and solving `on(B,C)` first covers `B` before `A` is cleared/placed. Interleaving actions resolves it."
+    explain: "The Sussman Anomaly is a classic <strong>non-serializable</strong> goal interaction: solving <code>on(A,B)</code> first blocks <code>B</code> or <code>C</code>, and solving <code>on(B,C)</code> first covers <code>B</code> before <code>A</code> is cleared/placed. Interleaving actions resolves it."
   },
   {
     tag: "Week 8 • Partial-Order Planning (PSP)",
-    q: "In **Plan-Space Planning (PSP)** $\\pi = \\langle A, O, L, B \\rangle$, when an action $C$ threatens a causal link $A \\xrightarrow{p} B$ (by deleting $p$), how can the threat be resolved?",
+    q: "In <strong>Plan-Space Planning (PSP)</strong> $\\pi = \\langle A, O, L, B \\rangle$, when an action $C$ threatens a causal link $A \\xrightarrow{p} B$ (by deleting $p$), how can the threat be resolved?",
     options: [
       "Only by deleting action $A$",
-      "By **Promotion** ($C$ ordered after $B$: $B \\prec C$) or **Demotion** ($C$ ordered before $A$: $C \\prec A$)",
+      "By <strong>Promotion</strong> ($C$ ordered after $B$: $B \\prec C$) or <strong>Demotion</strong> ($C$ ordered before $A$: $C \\prec A$)",
       "By converting the plan to Breadth-First Search",
       "By adding a No-op action"
     ],
     answer: 1,
-    explain: "A threat $C$ to causal link $A \\xrightarrow{p} B$ is resolved by constraining $C$ outside the interval $(A, B)$: either **Demotion** ($C \\prec A$) or **Promotion** ($B \\prec C$)."
+    explain: "A threat $C$ to causal link $A \\xrightarrow{p} B$ is resolved by constraining $C$ outside the interval $(A, B)$: either <strong>Demotion</strong> ($C \\prec A$) or <strong>Promotion</strong> ($B \\prec C$)."
   },
   {
     tag: "Week 8 • Graphplan Mutex Rules",
-    q: "Which of the following is **NOT** one of the three action-level **Mutex** conditions in Graphplan?",
+    q: "Which of the following is <strong>NOT</strong> one of the three action-level <strong>Mutex</strong> conditions in Graphplan?",
     options: [
       "Inconsistent Effects (one action negates an effect of the other)",
       "Interference (one action deletes a precondition of the other)",
@@ -164,7 +164,7 @@ const aiQuizData = [
       "Identical Preconditions (both actions share the same precondition)"
     ],
     answer: 3,
-    explain: "Two actions in $A_i$ are mutex iff: (1) **Inconsistent Effects**, (2) **Interference**, or (3) **Competing Needs**. Sharing a precondition does NOT make actions mutex (e.g., two No-ops or compatible actions)."
+    explain: "Two actions in $A_i$ are mutex iff: (1) <strong>Inconsistent Effects</strong>, (2) <strong>Interference</strong>, or (3) <strong>Competing Needs</strong>. Sharing a precondition does NOT make actions mutex (e.g., two No-ops or compatible actions)."
   }
 ];
 

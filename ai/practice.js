@@ -196,13 +196,25 @@ function renderQuestionCard(q, idx) {
     const rawStart = q.val_start !== null && q.val_start !== undefined ? String(q.val_start).trim() : "";
     const rawEnd = q.val_end !== null && q.val_end !== undefined ? String(q.val_end).trim() : "";
 
-    const numStart = !isAlnum && rawStart !== "" ? parseFloat(rawStart) : NaN;
-    const numEnd = !isAlnum && rawEnd !== "" ? parseFloat(rawEnd) : numStart;
-    const isNumeric = !isAlnum && !isNaN(numStart);
+    let setOptions = null;
+    if (rawStart.startsWith("[") && rawStart.endsWith("]")) {
+      try {
+        const parsed = JSON.parse(rawStart);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setOptions = parsed.map((v) => String(v).trim());
+        }
+      } catch (_) {}
+    }
 
-    const acceptedDisplay = isNumeric
-      ? (numStart === numEnd ? `${numStart}` : `${numStart} to ${numEnd}`)
-      : (rawStart || "N/A");
+    const numStart = !isAlnum && !setOptions && rawStart !== "" ? parseFloat(rawStart) : NaN;
+    const numEnd = !isAlnum && !setOptions && rawEnd !== "" ? parseFloat(rawEnd) : numStart;
+    const isNumeric = !isAlnum && !setOptions && !isNaN(numStart);
+
+    const acceptedDisplay = setOptions
+      ? setOptions.join(" or ")
+      : isNumeric
+        ? (numStart === numEnd ? `${numStart}` : `${numStart} to ${numEnd}`)
+        : (rawStart || "Open-ended subjective (see Study Guide Subjective Prep)");
 
     chk.addEventListener("click", () => {
       const userRaw = inp.value.trim();
@@ -211,7 +223,23 @@ function renderQuestionCard(q, idx) {
         res.textContent = `Answer: ${acceptedDisplay}`;
         return;
       }
-      if (isNumeric) {
+      if (setOptions) {
+        const matched = setOptions.some((opt) => {
+          if (!isAlnum) {
+            const uNum = parseFloat(userRaw);
+            const oNum = parseFloat(opt);
+            if (!isNaN(uNum) && !isNaN(oNum)) return Math.abs(uNum - oNum) <= 1e-6;
+          }
+          return normalizeAlnum(userRaw) === normalizeAlnum(opt);
+        });
+        if (matched) {
+          res.style.color = "var(--mint)";
+          res.textContent = `✓ Correct! (Accepted: ${acceptedDisplay})`;
+        } else {
+          res.style.color = "var(--coral)";
+          res.textContent = `✗ Incorrect (Accepted: ${acceptedDisplay})`;
+        }
+      } else if (isNumeric) {
         const val = parseFloat(userRaw);
         if (isNaN(val)) {
           res.style.color = "var(--peach)";
@@ -236,6 +264,10 @@ function renderQuestionCard(q, idx) {
           res.textContent = `✗ Incorrect (Accepted: ${acceptedDisplay})`;
         }
       }
+    });
+
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") chk.click();
     });
 
     rev.addEventListener("click", () => {
@@ -270,13 +302,19 @@ function renderQuestionCard(q, idx) {
       ansHtml = "No answer key recorded.";
     }
   } else if (q.qtype === "SA") {
-    ansHtml = escapeHtml(
-      q.val_start !== null && q.val_start !== undefined
-        ? (q.val_end !== null && q.val_end !== undefined && q.val_end !== q.val_start
-            ? `${q.val_start} to ${q.val_end}`
-            : `${q.val_start}`)
-        : "N/A"
-    );
+    const vs = q.val_start !== null && q.val_start !== undefined ? String(q.val_start).trim() : "";
+    let formatted = vs;
+    if (vs.startsWith("[") && vs.endsWith("]")) {
+      try {
+        const parsed = JSON.parse(vs);
+        if (Array.isArray(parsed) && parsed.length > 0) formatted = parsed.join(" or ");
+      } catch (_) {}
+    } else if (vs && q.val_end !== null && q.val_end !== undefined && q.val_end !== q.val_start) {
+      formatted = `${vs} to ${q.val_end}`;
+    } else if (!vs) {
+      formatted = "Open-ended subjective (see Study Guide Subjective Prep)";
+    }
+    ansHtml = escapeHtml(formatted);
   }
 
   const bundlesStr = (q.bundles || []).join(", ") || "Past Quiz 2";
