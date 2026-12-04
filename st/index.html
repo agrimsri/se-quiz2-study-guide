@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Software Testing Quiz 2 • Deep Study Guide &amp; Exam Playbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <a href="../index.html" class="brand">
+      <div class="brand-badge">ST</div>
+      <div>
+        <span class="brand-title">Software Testing Q2</span>
+        <span class="brand-sub">42-Paper Deep Analysis + Step-by-Step Solutions</span>
+      </div>
+    </a>
+    <div class="topbar-actions">
+      <a href="../index.html" class="nav-pill">← All Subjects</a>
+      <a href="#analytics" class="nav-pill">Exam Analytics</a>
+      <a href="#semantic-flow" class="nav-pill">Concept Flow</a>
+      <a href="practice.html" class="nav-pill">Practice + Solutions (485)</a>
+      <a href="#exam-strategy" class="nav-pill">Ace Strategy</a>
+      <button class="menu-toggle" id="menuToggle">Menu</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-label">Overview</div>
+      <a href="#analytics" class="toc-link"><span class="toc-num">00</span> Exam Analytics &amp; Weightage</a>
+      <a href="#semantic-flow" class="toc-link"><span class="toc-num">00</span> Semantic Flow Map</a>
+
+      <div class="sidebar-label">Core Modules</div>
+      <a href="#mod-1" class="toc-link"><span class="toc-num">01</span> Requirements &amp; Testing Basics</a>
+      <a href="#mod-2" class="toc-link"><span class="toc-num">02</span> Input Space Partitioning &amp; BVA</a>
+      <a href="#mod-3" class="toc-link"><span class="toc-num">03</span> Logic Coverage &amp; Truth Tables</a>
+      <a href="#mod-4" class="toc-link"><span class="toc-num">04</span> Control Flow Graph Coverage</a>
+      <a href="#mod-5" class="toc-link"><span class="toc-num">05</span> Data Flow Coverage</a>
+      <a href="#mod-6" class="toc-link"><span class="toc-num">06</span> Symbolic Execution &amp; DART</a>
+      <a href="#mod-7" class="toc-link"><span class="toc-num">07</span> Visual &amp; Mixed PYQ Bank</a>
+
+      <div class="sidebar-label">Mastery</div>
+      <a href="#practice-drill" class="toc-link"><span class="toc-num">Q</span> High-Yield Quick Drill</a>
+      <a href="#exam-strategy" class="toc-link"><span class="toc-num">★</span> Exam Tips &amp; Key Corrections</a>
+    </aside>
+
+    <main class="content" id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-tag">✦ IITM BS Degree Level • Software Testing CS3002 (42-Paper PYQ Analysis + Solution Book)</div>
+        <h1>Master Software Testing Quiz 2 with Formal Clarity</h1>
+        <p>
+          Synthesized from <strong>42 past exam papers</strong> (<strong>953 questions</strong> across 11 bundles, 2022–2026) and paired with hidden <strong>step-by-step explained solutions</strong> from the <em>CS3002 Master PYQ Solution Book</em>. Follow the systematic journey from <em>black-box input partitioning</em> $\rightarrow$ <em>logic predicates</em> $\rightarrow$ <em>control-flow &amp; data-flow graphs</em> $\rightarrow$ <em>symbolic/concolic execution</em>.
+        </p>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-value">42</div>
+            <div class="stat-label">Exam Papers Analyzed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value lavender">953</div>
+            <div class="stat-label">Total Questions Parsed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value peach">485</div>
+            <div class="stat-label">Unique Practice PYQs</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value mint">759 / 56</div>
+            <div class="stat-label">MCQ / MSQ (+138 Comp.)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="section-card" id="analytics">
+        <div class="section-header">
+          <h2 class="section-title">Deep Exam Analytics &amp; Topic Weightage</h2>
+          <span class="weight-pill">Formal Coverage Criteria</span>
+        </div>
+        <p>
+          Software Testing Quiz 2 is heavily structured around <strong>6 formal testing chapters</strong>. Notice that <strong>Logic Coverage</strong> and <strong>Control Flow Graph Coverage</strong> alone account for the largest share of analytical &amp; multi-mark comprehension problems!
+        </p>
+
+        <div class="bar-list">
+          <div class="bar-item">
+            <span class="bar-label">3. Logic Coverage (GACC/CACC/RACC)</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+            <span class="bar-val">68 Unique PYQs</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">4. Control Flow Graph (CFG &amp; Prime Paths)</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 65%"></div></div>
+            <span class="bar-val">39 Unique PYQs</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">2. Input Space Partitioning &amp; BVA</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 52%"></div></div>
+            <span class="bar-val">31 Unique PYQs</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">1. Requirements &amp; Testing Basics</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 42%"></div></div>
+            <span class="bar-val">24 Unique PYQs</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">6. Symbolic Execution &amp; DART</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 35%"></div></div>
+            <span class="bar-val">20 Unique PYQs</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">5. Data Flow Coverage (def/use/du)</span>
+            <div class="bar-track"><div class="bar-fill" style="width: 22%"></div></div>
+            <span class="bar-val">11 Unique PYQs</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEMANTIC FLOW -->
+      <section class="section-card" id="semantic-flow">
+        <div class="section-header">
+          <h2 class="section-title">The Semantic Flow of Software Testing Q2</h2>
+          <span class="module-pill">Black-Box $\rightarrow$ White-Box $\rightarrow$ Automated</span>
+        </div>
+        <div class="flow-grid">
+          <div class="flow-step">
+            <div class="flow-step-num">01 • FOUNDATIONS</div>
+            <h4>What are we testing?</h4>
+            <p>Distinguish <strong>Functional vs. Non-Functional vs. Regulatory</strong> requirements &amp; <strong>Stubs/Drivers</strong>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">02 • BLACK-BOX ISP</div>
+            <h4>How do we pick inputs?</h4>
+            <p>Partition domains into <strong>Equivalence Classes</strong>, test <strong>Boundaries</strong>, and apply <strong>ACoC / BCC</strong>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">03 • LOGIC COVERAGE</div>
+            <h4>How do we test decisions?</h4>
+            <p>Compute <strong>Clause Determination $p_c$</strong> and satisfy <strong>GACC, CACC, RACC, RICC</strong>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">04 • GRAPH (CFG)</div>
+            <h4>Which execution paths?</h4>
+            <p>Cover <strong>Nodes, Edges, Edge-Pairs, Prime Paths</strong> and compute <strong>Cyclomatic Complexity</strong>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">05 • DATA FLOW</div>
+            <h4>How do values travel?</h4>
+            <p>Track <strong>def-clear paths</strong> from definitions to <strong>c-uses</strong> and <strong>p-uses</strong> (All-Defs / All-Uses).</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-num">06 • SYMBOLIC / DART</div>
+            <h4>How do we automate it?</h4>
+            <p>Solve <strong>Path Constraints</strong> symbolically or combine concrete + symbolic via <strong>DART</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 1 -->
+      <section class="section-card" id="mod-1">
+        <div class="section-header">
+          <h2 class="section-title">Module 1: Requirements, Coupling &amp; Testing Basics</h2>
+          <span class="weight-pill">24 Unique PYQs</span>
+        </div>
+        <ul>
+          <li><strong>Functional Requirement:</strong> <em>What</em> the system does (input $\rightarrow$ output behavior, e.g., sending an itinerary notification).</li>
+          <li><strong>Non-Functional Requirement:</strong> <em>How well</em> it does it (latency, security, availability).</li>
+          <li><strong>Business vs. Regulatory:</strong> Business = organizational goal; Regulatory = legally mandated compliance.</li>
+          <li><strong>Integration Testing Helpers:</strong> <strong>Stubs</strong> simulate called lower-level modules (top-down testing); <strong>Drivers</strong> simulate calling higher-level modules (bottom-up testing).</li>
+        </ul>
+        <div class="module-cta-row">
+          <span style="font-size:0.88rem;color:var(--text-muted);">24 unique PYQs (22 MCQ • 2 MSQ) • Includes CS3002 PDF Solutions</span>
+          <a href="practice.html?module=mod-1" class="btn btn-primary" style="text-decoration:none;">Practice Module 1 PYQs →</a>
+        </div>
+      </section>
+
+      <!-- MODULE 2 -->
+      <section class="section-card" id="mod-2">
+        <div class="section-header">
+          <h2 class="section-title">Module 2: Input Space Partitioning (ISP) &amp; BVA</h2>
+          <span class="weight-pill">31 Unique PYQs</span>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">ISP Combination Coverage Formulas ($k$ Partitions of Sizes $n_1, \dots, n_k$)</div>
+          $$\text{All Combinations (ACoC)} = \prod_{i=1}^{k} n_i, \qquad \text{Each Choice (ECC)} = \max_{i} n_i$$
+          $$\text{Base Choice Coverage (BCC)} = 1 + \sum_{i=1}^{k} (n_i - 1)$$
+        </div>
+        <ul>
+          <li><strong>Equivalence Partitioning:</strong> Divide input domain into valid classes, invalid classes, and invalid combinations.</li>
+          <li><strong>Boundary Value Analysis (BVA):</strong> For $n$ variables in range $[a, b]$:
+            <ul>
+              <li>Standard BVA: $\{a, a+1, \text{nom}, b-1, b\} \implies 4n + 1$ tests.</li>
+              <li>Robust BVA (includes invalid extremes): $\{a-1, a, a+1, \text{nom}, b-1, b, b+1\} \implies 6n + 1$ tests.</li>
+            </ul>
+          </li>
+        </ul>
+        <div class="module-cta-row">
+          <span style="font-size:0.88rem;color:var(--text-muted);">31 unique PYQs (30 MCQ • 1 MSQ) • Includes CS3002 PDF Solutions</span>
+          <a href="practice.html?module=mod-2" class="btn btn-primary" style="text-decoration:none;">Practice Module 2 PYQs →</a>
+        </div>
+      </section>
+
+      <!-- MODULE 3 -->
+      <section class="section-card" id="mod-3">
+        <div class="section-header">
+          <h2 class="section-title">Module 3: Logic Coverage &amp; Truth Tables</h2>
+          <span class="weight-pill">#1 Analytical Topic (68 PYQs)</span>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">Clause Determination Condition</div>
+          $$p_c = p[c \leftarrow \text{true}] \oplus p[c \leftarrow \text{false}]$$
+          <p style="margin-top:8px;font-size:0.88rem;">
+            A major clause $c$ <strong>determines</strong> predicate $p$ iff flipping $c$ flips $p$. A predicate with $n$ independent clauses has $2^n$ truth-table valuations.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criterion</th>
+                <th>Requirement per Major Clause $c$</th>
+                <th>Key Subsumption / Exam Trap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PC / CC / CoC</strong></td>
+                <td>PC: $p \in \{T, F\}$; CC: each $c \in \{T, F\}$; CoC: all $2^n$ rows.</td>
+                <td>Neither PC nor CC subsumes the other! CoC subsumes all.</td>
+              </tr>
+              <tr>
+                <td><strong>GACC</strong></td>
+                <td>$p_c = T$ with $c=T$ and $c=F$. Minor clauses <em>may differ</em>.</td>
+                <td><strong>TRAP:</strong> GACC does <strong>NOT</strong> necessarily subsume Predicate Coverage!</td>
+              </tr>
+              <tr>
+                <td><strong>CACC</strong></td>
+                <td>GACC + the two tests must produce <strong>opposite</strong> values of $p$ ($T$ and $F$).</td>
+                <td>Subsumes both GACC and PC. (Equivalent to MC/DC in many contexts.)</td>
+              </tr>
+              <tr>
+                <td><strong>RACC</strong></td>
+                <td>GACC + minor clauses must stay <strong>identical</strong> in both tests of the pair.</td>
+                <td>Strongest active clause criterion; automatically guarantees $p$ flips.</td>
+              </tr>
+              <tr>
+                <td><strong>RICC</strong></td>
+                <td>$p_c = F$ ($c$ does <em>not</em> determine $p$), minor clauses identical, $p$ stays same.</td>
+                <td>Tests inactive clauses; requires both $p=T$ and $p=F$ if possible.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>CNF vs. DNF:</strong> <strong>CNF</strong> = AND of ORs, e.g., $(a \lor b) \land (\neg a \lor b)$; <strong>DNF</strong> = OR of ANDs, e.g., $(a \land b) \lor (\neg a \land c)$.</p>
+
+        <div class="module-cta-row">
+          <span style="font-size:0.88rem;color:var(--text-muted);">68 unique PYQs (48 MCQ • 20 MSQ) • Includes CS3002 PDF Solutions</span>
+          <a href="practice.html?module=mod-3" class="btn btn-primary" style="text-decoration:none;">Practice Module 3 PYQs →</a>
+        </div>
+      </section>
+
+      <!-- MODULE 4 -->
+      <section class="section-card" id="mod-4">
+        <div class="section-header">
+          <h2 class="section-title">Module 4: Control Flow Graph (CFG) Coverage</h2>
+          <span class="weight-pill">39 Unique PYQs</span>
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">Cyclomatic Complexity &amp; Graph Subsumption</div>
+          $$V(G) = E - N + 2P = D + 1$$
+          $$\text{Prime Path Coverage} \implies \text{Edge-Pair Coverage} \implies \text{Edge Coverage} \implies \text{Node Coverage}$$
+        </div>
+        <ul>
+          <li><strong>Simple Path:</strong> No node appears more than once, except possibly the first and last node (a cycle).</li>
+          <li><strong>Prime Path:</strong> A simple path that is <strong>maximal</strong> (not a proper subpath of any other simple path).</li>
+          <li><strong>Touring with Sidetrips / Detours:</strong> A test path tours a subpath $q$ directly if $q$ is a subpath; with sidetrips if $q$'s nodes appear in order with small loops returned to the same node.</li>
+        </ul>
+        <div class="module-cta-row">
+          <span style="font-size:0.88rem;color:var(--text-muted);">39 unique PYQs (35 MCQ • 4 MSQ) • Includes CS3002 PDF Solutions</span>
+          <a href="practice.html?module=mod-4" class="btn btn-primary" style="text-decoration:none;">Practice Module 4 PYQs →</a>
+        </div>
+      </section>
+
+      <!-- MODULE 5 -->
+      <section class="section-card" id="mod-5">
+        <div class="section-header">
+          <h2 class="section-title">Module 5: Data Flow Coverage</h2>
+          <span class="weight-pill">11 Unique PYQs</span>
+        </div>
+        <ul>
+          <li><strong>$\operatorname{def}(n)$:</strong> Node $n$ assigns a value to variable $v$.</li>
+          <li><strong>$\operatorname{use}(n)$ / $\operatorname{use}(e)$:</strong> Variable $v$ is read in a computation (<strong>c-use</strong>, at a node) or a branch predicate (<strong>p-use</strong>, on an edge).</li>
+          <li><strong>Def-Clear Path:</strong> A path from $n_i$ to $n_j$ (or edge $e$) where $v$ is <em>not redefined</em> along intermediate nodes.</li>
+          <li><strong>du-path:</strong> A <strong>simple</strong> def-clear path from a $\operatorname{def}(v)$ to a $\operatorname{use}(v)$.</li>
+          <li><strong>Subsumption:</strong> $\text{All-DU-Paths} \implies \text{All-Uses} \implies \text{All-Defs}$.</li>
+        </ul>
+        <div class="module-cta-row">
+          <span style="font-size:0.88rem;color:var(--text-muted);">11 unique PYQs (11 MCQ) • Includes CS3002 PDF Solutions</span>
+          <a href="practice.html?module=mod-5" class="btn btn-primary" style="text-decoration:none;">Practice Module 5 PYQs →</a>
+        </div>
+      </section>
+
+      <!-- MODULE 6 -->
+      <section class="section-card" id="mod-6">
+        <div class="section-header">
+          <h2 class="section-title">Module 6: Symbolic Execution &amp; DART (Concolic)</h2>
+          <span class="weight-pill">20 Unique PYQs</span>
+        </div>
+        <ul>
+          <li><strong>Symbolic Execution:</strong> Tracks a <strong>Symbolic State $\sigma$</strong> (mapping variables to symbolic expressions like $\alpha_1 + 2$) and a <strong>Path Constraint $PC$</strong> (conjunction of branch conditions).</li>
+          <li><strong>Limitations of Pure Symbolic Execution:</strong> Path explosion in loops, non-linear constraints unsolvable by SMT solvers, and opaque external/native library calls.</li>
+          <li><strong>Concolic Testing (DART):</strong> Runs <em>concrete</em> + <em>symbolic</em> execution together! Uses concrete runtime values to simplify unsolvable constraints, then negates (flips) one branch condition in $PC$ and queries an SMT solver for the next concrete input.</li>
+        </ul>
+        <div class="module-cta-row">
+          <span style="font-size:0.88rem;color:var(--text-muted);">20 unique PYQs (19 MCQ • 1 MSQ) • Includes CS3002 PDF Solutions</span>
+          <a href="practice.html?module=mod-6" class="btn btn-primary" style="text-decoration:none;">Practice Module 6 PYQs →</a>
+        </div>
+      </section>
+
+      <!-- MODULE 7 -->
+      <section class="section-card" id="mod-7">
+        <div class="section-header">
+          <h2 class="section-title">Module 7: Visual &amp; Mixed PYQ Bank (Image-Based)</h2>
+          <span class="weight-pill">292 Image-Only PYQs</span>
+        </div>
+        <p>
+          Older 2022–2024 Software Testing papers store CFGs, truth tables, and code snippets as PNG images. All 292 remaining visual PYQs are organized in Module 7's practice bank with hidden solution toggles!
+        </p>
+        <div class="module-cta-row">
+          <span style="font-size:0.88rem;color:var(--text-muted);">292 unique PYQs (272 MCQ • 20 MSQ)</span>
+          <a href="practice.html?module=mod-7" class="btn btn-primary" style="text-decoration:none;">Practice Module 7 PYQs →</a>
+        </div>
+      </section>
+
+      <!-- QUICK DRILL -->
+      <section class="section-card" id="practice-drill">
+        <div class="section-header">
+          <h2 class="section-title">High-Yield Quick Drill</h2>
+          <span class="module-pill">Core ST Concepts</span>
+        </div>
+        <p>Warm up with 6 high-frequency Software Testing questions, then open the full 485-PYQ Practice Bank with hidden step-by-step solutions.</p>
+
+        <div class="quiz-box">
+          <div class="quiz-meta">
+            <span id="quizMeta">Loading...</span>
+            <span id="quizScore">Score: 0 / 6</span>
+          </div>
+          <div class="quiz-question" id="quizQuestion"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div class="quiz-controls">
+            <button class="btn btn-ghost" id="resetQuizBtn">Restart Drill</button>
+            <button class="btn btn-primary" id="nextQuizBtn">Next Question →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STRATEGY -->
+      <section class="section-card" id="exam-strategy">
+        <div class="section-header">
+          <h2 class="section-title">Exam Tips, Subsumption Tricks &amp; Traps</h2>
+          <span class="weight-pill">How to Ace ST Q2</span>
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-head">1. The #1 Logic Trap: GACC vs. Predicate Coverage</div>
+          <strong>GACC does NOT subsume Predicate Coverage!</strong> Always check whether the two rows chosen for a major clause $c$ actually make $p$ evaluate to both $T$ and $F$. Only <strong>CACC</strong> and <strong>RACC</strong> guarantee that $p$ takes both outcomes.
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-head">2. Use the Hidden Step-by-Step Solutions Smartly</div>
+          In the <a href="practice.html" style="color:var(--mint);">Practice Bank</a>, attempt every question first, then click <strong>Show Explained Solution</strong> to read <em>How to Start Thinking</em>, <em>Step-by-Step Solution</em>, and the <em>Memory Trick</em> from the CS3002 Solution Book!
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    Crafted from 42 Software Testing Quiz 2 papers (953 questions) + CS3002 Solution Book • Rendered with KaTeX
+  </footer>
+
+  <script src="st.js"></script>
+</body>
+</html>

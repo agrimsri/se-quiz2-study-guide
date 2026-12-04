@@ -1083,3 +1083,49 @@ footer {
   border-color: var(--rose-border);
   color: var(--rose);
 }
+
+/* Hidden Explained Solution Drawer (ST Practice Bank) */
+.sol-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sol-box {
+  display: none;
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(17, 13, 22, 0.72);
+  border: 1px solid var(--lavender-border);
+  border-left: 4px solid var(--mint);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.sol-box.open {
+  display: block;
+}
+
+.sol-section {
+  margin-bottom: 10px;
+}
+
+.sol-section:last-child {
+  margin-bottom: 0;
+}
+
+.sol-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mint);
+  margin-bottom: 3px;
+}
+
+.sol-label.tip { color: var(--peach); }
+.sol-label.think { color: var(--lavender); }
+.sol-label.ans { color: var(--rose); }
